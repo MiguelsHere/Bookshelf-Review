@@ -14,7 +14,7 @@ class Book
     {
         try {
 
-            $query = "SELECT ISBN, title, publisher, genre, author FROM book";
+            $query = "SELECT book_id ,ISBN, title, publisher, genre, author FROM book";
 
             $stmt = $this->conn->prepare($query);
 
@@ -27,6 +27,26 @@ class Book
         }
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    function fetch_book($id)
+    {
+        try {
+
+            $query = "SELECT ISBN, title, publisher, genre, author, book_description FROM book WHERE book_id = :book_id";
+
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindParam("book_id", $id);
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+
+            print($e->getMessage());
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return false;
+        }
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     //testar estes

@@ -22,8 +22,13 @@ if (isSet($_SESSION['user_name'])) {
     $name = $_GET['user_name'] ?? "none";
 }
 
+$id = $_GET['id'] ?? "0";
+
 switch ($action) {
-    case "books":
+    case "book":
+        $bookController->fetch_book($id);
+        break;
+    case "book-list":
         $bookController->fetch_books();
         break;
     case "profile-list":

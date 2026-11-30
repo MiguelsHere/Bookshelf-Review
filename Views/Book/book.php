@@ -3,30 +3,22 @@
 
 <head>
     <?php require_once 'Views/Common/head.php' ?>
-    <title>Bookshelf Review: Livros</title>
+    <?php if (isset($book)): ?>
+        <title>Bookshelf Review: <?= $book['title'] ?></title>
+    <?php else: ?>
+        <title>Bookshelf Review: Livro Não Encontrado</title>
+    <?php endif ?>
 </head>
 
 <body>
     <?php require_once 'Views/Common/nav.php' ?>
 
     <main class="content">
-        <div class="show">
-            <?php if (empty($books)): ?>
-                <h2>Ainda não há livros.</h3>
-                <?php else: ?>
-                    <?php foreach ($books as $book): ?>
-                        <div class="book">
-                            <a href="index.php?action=">
-                                <h3><?= htmlspecialchars($book['title']) ?></h4>
-                            </a>
-                            <h4><?= htmlspecialchars($book['author']) ?></h4>
-                            <h4><?= htmlspecialchars($book['genre']) ?></h4>
-                            <h5><?= htmlspecialchars($book['publisher']) ?></h5>
-                            <h6><?= htmlspecialchars($book['ISBN']) ?></h6>
-                        </div>
-                    <?php endforeach ?>
-                <?php endif ?>
-        </div>
+        <h1><?= $book['title'] ?></h1>
+        <h2><?= $book['author'] ?></h2>
+        <h4><?= $book['ISBN'] ?></h3><br>
+
+            <p><?= $book['book_description'] ?></p>
     </main>
     <?php require_once 'Views/Common/footer.php' ?>
 </body>

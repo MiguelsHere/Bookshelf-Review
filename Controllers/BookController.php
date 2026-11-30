@@ -16,6 +16,13 @@ class BookController
     {
         $books = $this->book->fetch_books();
 
+        include 'Views/Book/book_list.php';
+    }
+
+    function fetch_book($id)
+    {
+        $book = $this->book->fetch_book($id);
+
         include 'Views/Book/book.php';
     }
 }
