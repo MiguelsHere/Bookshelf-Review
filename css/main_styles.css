@@ -61,6 +61,11 @@ footer a:visited {
   margin-right: 20px;
 }
 
+.profiles {
+  width: 100%;
+  text-align: center;
+}
+
 .show {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

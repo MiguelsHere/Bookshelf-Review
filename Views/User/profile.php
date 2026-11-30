@@ -13,7 +13,7 @@
 
     <main class="content">
         <?php if (!empty($info)): ?>
-            <?php if ($info['user_name'] == $_SESSION['user_name']): ?>
+            <?php if (isset($_SESSION['user_name']) && $info['user_name'] == $_SESSION['user_name']): ?>
                 <form action="index.php?action=profile" method="post">
 
                     <h3>Dados do Perfil</h3><br>

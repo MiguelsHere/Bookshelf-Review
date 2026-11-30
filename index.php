@@ -26,6 +26,9 @@ switch ($action) {
     case "books":
         $bookController->fetch_books();
         break;
+    case "profile-list":
+        $userController->fetch_users();
+        break;
     case "profile":
         $userController->profile($name);
         break;

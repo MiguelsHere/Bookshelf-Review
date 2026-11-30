@@ -20,6 +20,13 @@ class UserController
         $this->user = new User($this->db);
     }
 
+    public function fetch_users()
+    {
+        $profiles = $this->user->fetch_users();
+
+        include 'Views/User/profile_list.php';
+    }
+
     public function register()
     {
         if ($this->is_logged_in()) {
@@ -72,11 +79,11 @@ class UserController
             header("Location: index.php");
             exit;
         }
-        if ($name == $_SESSION['user_name']) {
+        if (isset($_SESSION['user_name']) && $name == $_SESSION['user_name']) {
             $info = $this->user->profile_get_info_self();
 
             if ($_POST) {
-                $this->user->profile_update_info($_POST['username'],$_POST['user_description'], $_POST['birth'], $_POST['public']);
+                $this->user->profile_update_info($_POST['username'], $_POST['user_description'], $_POST['birth'], $_POST['public']);
                 if ($_POST['password']) {
                     if ($_POST['email']) {
                         $this->user->profile_update_email($_POST['email'], $_POST['password']);
@@ -95,7 +102,5 @@ class UserController
 
         include 'Views/User/profile.php';
     }
-
-    #   TO-DO Fazer mod tirar privilegios de review e apagar própria conta
 
 }

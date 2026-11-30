@@ -1,9 +1,11 @@
 <nav>
     <h1><a href="index.php">Bookshelf Review</a></h1>
     <div id="sitenav">
-        <a href="" title="Ir para pagina de utilizadores">Utilizadores</a>
+        <a href="index.php?action=profile-list" title="Ir para pagina de utilizadores">Utilizadores</a>
         <a href="index.php?action=books" title="Ir para a página de livros">Livros</a>
-        <a href="" title="I para a sua Shelf">Shelf</a>
+        <?php if (!empty($_SESSION['user_id'])): ?>
+            <a href="" title="I para a sua Shelf">Shelf</a>
+        <?php endif ?>
     </div>
     <div id="usernav">
         <?php if (empty($_SESSION['user_id'])): ?>

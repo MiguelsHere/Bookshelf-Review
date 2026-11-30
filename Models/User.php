@@ -57,6 +57,32 @@ class User
         $this->conn = $db;
     }
 
+    public function fetch_users()
+    {
+        try {
+            if (Common::is_mod($this->conn)) {
+                $query = "SELECT user_name, created_in FROM user";
+
+                $stmt = $this->conn->prepare($query);
+
+                $stmt->execute();
+            } else {
+                $query = "SELECT user_name, created_in FROM user WHERE is_public = 1";
+
+                $stmt = $this->conn->prepare($query);
+
+                $stmt->execute();
+            }
+        } catch (PDOException $e) {
+
+            print($e->getMessage());
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return false;
+        }
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
     function register(string $userName, string $email, string $password): bool
     {
         try {
@@ -256,4 +282,6 @@ class User
 
         return true;
     }
+
+
 }

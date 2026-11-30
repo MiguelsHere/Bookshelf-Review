@@ -10,6 +10,27 @@ class Book
         $this->conn = $db;
     }
 
+    function fetch_books()
+    {
+        try {
+
+            $query = "SELECT ISBN, title, publisher, genre, author FROM book";
+
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+
+            print($e->getMessage());
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return false;
+        }
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    //testar estes
+
     function insert_book(int $isbn, string $title, string $publisher, string $genre, string $author, string $descriptionn): bool
     {
         try {
@@ -40,25 +61,6 @@ class Book
         return true;
     }
 
-    function fetch_books()
-    {
-        try {
-
-            $query = "SELECT ISBN, title, publisher, genre, author, book_description FROM book";
-
-            $stmt = $this->conn->prepare($query);
-
-            $stmt->execute();
-        } catch (PDOException $e) {
-
-            print($e->getMessage());
-            $_SESSION['alert'] = "Erro. Tente novamente.";
-            return false;
-        }
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
     function delete_book(int $id): bool
     {
         try {
@@ -83,7 +85,6 @@ class Book
 
         return true;
     }
-
 
     function update_book(): bool
     {
