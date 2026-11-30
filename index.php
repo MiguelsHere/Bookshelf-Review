@@ -41,6 +41,9 @@ switch ($action) {
     case "register":
         $userController->register();
         break;
+    case "privacy":
+        $userController->privacy();
+        break;
     default:
     case "home":
         $shelfController->list_most_liked();

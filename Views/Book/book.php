@@ -16,7 +16,7 @@
                 <?php else: ?>
                     <?php foreach ($books as $book): ?>
                         <div class="book">
-                            <a href="">
+                            <a href="index.php?action=">
                                 <h3><?= htmlspecialchars($book['title']) ?></h4>
                             </a>
                             <h4><?= htmlspecialchars($book['author']) ?></h4>

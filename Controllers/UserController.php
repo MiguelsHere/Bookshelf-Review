@@ -20,6 +20,11 @@ class UserController
         $this->user = new User($this->db);
     }
 
+    public function privacy()
+    {
+        include 'Views/privacy.php';
+    }
+
     public function fetch_users()
     {
         $profiles = $this->user->fetch_users();
@@ -102,5 +107,4 @@ class UserController
 
         include 'Views/User/profile.php';
     }
-
 }
