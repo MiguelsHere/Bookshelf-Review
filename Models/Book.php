@@ -23,7 +23,7 @@ class Book
 
             print($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
-            return false;
+            return null;
         }
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -43,7 +43,7 @@ class Book
 
             print($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
-            return false;
+            return null;
         }
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
@@ -113,6 +113,9 @@ class Book
             if (!Common::is_mod($this->conn)) {
                 return false;
             }
+
+
+            
         } catch (PDOException $e) {
 
             print($e->getMessage());

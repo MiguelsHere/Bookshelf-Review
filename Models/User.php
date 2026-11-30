@@ -77,12 +77,12 @@ class User
 
             print($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
-            return false;
+            return null;
         }
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-    
+
     function register(string $userName, string $email, string $password): bool
     {
         try {
