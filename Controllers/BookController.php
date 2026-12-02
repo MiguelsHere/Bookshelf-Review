@@ -19,10 +19,57 @@ class BookController
         include 'Views/Book/book_list.php';
     }
 
-    function fetch_book($id)
+    function edit_book(int $id)
     {
         $book = $this->book->fetch_book($id);
 
+        if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
+            if ($_POST) {
+                if ($_POST['book_id']) {
+                    $this->book->delete_book($_POST['delete']);
+                    header("Location: index.php?action=book-list");
+                    exit;
+                }
+                $this->book->update_book(
+                    trim($_POST['ISBN']),
+                    trim($_POST['title']),
+                    trim($_POST['publisher']),
+                    $_POST['genre'],
+                    trim($_POST['author']),
+                    trim($_POST['description']),
+                    $_POST($_POST['book_id'])
+                );
+                header("Location: index.php?action=book-update");
+                exit;
+            }
+        } else {
+            header("Location: index.php");
+            exit;
+        }
+
         include 'Views/Book/book.php';
+    }
+
+    function insert_book()
+    {
+        if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
+            if ($_POST) {
+                $this->book->insert_book(
+                    trim($_POST['ISBN']),
+                    trim($_POST['title']),
+                    trim($_POST['publisher']),
+                    $_POST['genre'],
+                    trim($_POST['author']),
+                    trim($_POST['description'])
+                );
+                header("Location: index.php?action=insert_book");
+                exit;
+            }
+        } else {
+            header("Location: index.php");
+            exit;
+        }
+
+        include 'Views/Book/book_insert.php';
     }
 }

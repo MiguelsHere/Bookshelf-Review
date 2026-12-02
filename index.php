@@ -16,9 +16,9 @@ $shelfController = new ShelfController($db);
 
 $action = $_GET['action'] ?? "home";
 
-if (isSet($_SESSION['user_name'])) {
+if (isset($_SESSION['user_name'])) {
     $name = $_GET['user_name'] ?? $_SESSION['user_name'];
-}else{
+} else {
     $name = $_GET['user_name'] ?? "none";
 }
 
@@ -26,7 +26,7 @@ $id = $_GET['id'] ?? "0";
 
 switch ($action) {
     case "book":
-        $bookController->fetch_book($id);
+        $bookController->edit_book($id);
         break;
     case "book-list":
         $bookController->fetch_books();

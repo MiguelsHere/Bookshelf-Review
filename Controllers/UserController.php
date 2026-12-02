@@ -70,20 +70,13 @@ class UserController
         include 'Views/User/login.php';
     }
 
-    public function logout()
-    {
-        if ($this->is_logged_in()) {
-            $this->user->logout();
-        }
-        header("Location: index.php");
-    }
-
     public function profile(string $name)
     {
         if ($name == "none") {
             header("Location: index.php");
             exit;
         }
+
         if (isset($_SESSION['user_name']) && $name == $_SESSION['user_name']) {
             $info = $this->user->profile_get_info_self();
 
@@ -101,10 +94,20 @@ class UserController
                 header("Location: index.php?action=profile");
                 exit;
             }
+        } elseif ($this->is_logged_in() && isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
+            $info = $this->user->profile_get_info_mod($name);
         } else {
             $info = $this->user->profile_get_info($name);
         }
 
         include 'Views/User/profile.php';
+    }
+
+    public function logout()
+    {
+        if ($this->is_logged_in()) {
+            $this->user->logout();
+        }
+        header("Location: index.php");
     }
 }
