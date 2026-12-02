@@ -172,8 +172,6 @@ class User
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-
-
     function profile_get_info_self()
     {
         try {
@@ -221,8 +219,6 @@ class User
 
         return true;
     }
-
-    //testar estes
 
     function profile_update_email(string $email, string $password): bool
     {

@@ -49,7 +49,7 @@ class Book
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    // MODERATOR //testar estes
+    // MODERATOR
 
     function insert_book(int $isbn, string $title, string $publisher,  $genre, string $author, string $description): bool
     {
@@ -106,7 +106,7 @@ class Book
         return true;
     }
 
-    function update_book(int $isbn, string $title, string $publisher,  $genre, string $author, string $description, int $id): bool
+    function update_book(int $isbn, string $title, string $publisher, $genre, string $author, string $description, int $id): bool
     {
         try {
 
@@ -114,14 +114,20 @@ class Book
                 return false;
             }
 
-            $query = "UPDATE book SET     WHERE book_id = :book_id";
+            $query = "UPDATE book SET  ISBN = :ISBN, title = :title, publisher = :publisher, genre = :genre, author = :author, book_description = :book_description WHERE book_id = :book_id";
 
             $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":ISBN", $isbn);
+            $stmt->bindParam(":title", $title);
+            $stmt->bindParam(":publisher", $publisher);
+            $stmt->bindParam(":genre", $genre);
+            $stmt->bindParam(":author", $author);
+            $stmt->bindParam("book_description", $description);
 
             $stmt->bindParam(":book_id", $id);
 
             $stmt->execute();
-
         } catch (PDOException $e) {
 
             print($e->getMessage());
