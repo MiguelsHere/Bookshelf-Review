@@ -37,13 +37,13 @@
                     <h3>Dados da conta</h4><br>
                         <div>
                             <label for="password">Palavra-passe:</label>
-                            <input type="password" autocomplete="current-password" minlength="8" id=password name=password required><br>
+                            <input type="password" autocomplete="current-password" minlength="8" id=password name=password><br>
 
                             <label for="email">Email:</label>
-                            <input type="email" autocomplete="email" placeholder="ex. exemplo@gmail.com" id="email" name="email" required pattern="\S+" value="<?= $info['email'] ?>"><br>
+                            <input type="email" autocomplete="email" placeholder="ex. exemplo@gmail.com" id="email" name="email" pattern="\S+" value="<?= $info['email'] ?>"><br>
 
                             <label for="new_password">Nova Palavra-passe:</label>
-                            <input type="new_password" autocomplete="new-password" minlength="8" id=password name=password required><br>
+                            <input type="new_password" autocomplete="new-password" minlength="8" id=password name=password ><br>
 
                         </div><br>
 
