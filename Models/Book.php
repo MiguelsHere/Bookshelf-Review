@@ -29,11 +29,11 @@ class Book
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    function fetch_book($id)
+    function fetch_book(int $id)
     {
         try {
 
-            $query = "SELECT ISBN, title, publisher, genre, author, book_description FROM book WHERE book_id = :book_id";
+            $query = "SELECT book_id, ISBN, title, publisher, genre, author, book_description FROM book WHERE book_id = :book_id";
 
             $stmt = $this->conn->prepare($query);
             $stmt->bindParam("book_id", $id);
@@ -49,9 +49,9 @@ class Book
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    //testar estes
+    // MODERATOR //testar estes
 
-    function insert_book(int $isbn, string $title, string $publisher, string $genre, string $author, string $descriptionn): bool
+    function insert_book(int $isbn, string $title, string $publisher,  $genre, string $author, string $description): bool
     {
         try {
 
@@ -68,16 +68,16 @@ class Book
             $stmt->bindParam(":publisher", $publisher);
             $stmt->bindParam(":genre", $genre);
             $stmt->bindParam(":author", $author);
-            $stmt->bindParam(":book_description", $descriptionn);
+            $stmt->bindParam(":book_description", $description);
 
             $stmt->execute();
         } catch (PDOException $e) {
 
             print($e->getMessage());
-            $_SESSION['alert'] = "";
+            $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
-
+        $_SESSION['alert'] = "Livro inserido com successo!";
         return true;
     }
 
@@ -99,14 +99,14 @@ class Book
         } catch (PDOException $e) {
 
             print($e->getMessage());
-            $_SESSION['alert'] = "";
+            $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
 
         return true;
     }
 
-    function update_book(): bool
+    function update_book(int $isbn, string $title, string $publisher,  $genre, string $author, string $description, int $id): bool
     {
         try {
 
@@ -114,12 +114,18 @@ class Book
                 return false;
             }
 
+            $query = "UPDATE book SET     WHERE book_id = :book_id";
 
-            
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":book_id", $id);
+
+            $stmt->execute();
+
         } catch (PDOException $e) {
 
             print($e->getMessage());
-            $_SESSION['alert'] = "";
+            $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
 

@@ -172,6 +172,8 @@ class User
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+
+
     function profile_get_info_self()
     {
         try {
@@ -283,5 +285,59 @@ class User
         return true;
     }
 
+    // MODERATOR
 
+    function profile_get_info_mod(string $name)
+    {
+        try {
+            if (!Common::is_mod($this->conn)) {
+                return false;
+            }
+
+            $query = "SELECT user_name, user_description, birth_date, is_mod, created_in FROM user WHERE user_name = :user_name";
+
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":user_name", $name);
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+
+            print($e->getMessage());
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return false;
+        }
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function change_review_privilege(string $email, bool $can_review): bool
+    {
+        try {
+            if (!Common::is_mod($this->conn)) {
+                return false;
+            }
+
+            $query = "UPDATE user SET can_review = :can_review WHERE email = :email and is_mod == 0";
+
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":email", $email);
+
+            if ($can_review) {
+                $stmt->bindParam(":can_review", 0);
+            } else {
+                $stmt->bindParam(":can_review", 1);
+            }
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+
+            print($e->getMessage());
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return false;
+        }
+        return true;
+    }
+
+    //description e user_name? ban? 
 }
