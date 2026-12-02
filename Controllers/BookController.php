@@ -25,8 +25,8 @@ class BookController
 
         if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
             if ($_POST) {
-                if ($_POST['book_id']) {
-                    $this->book->delete_book($_POST['delete']);
+                if ((bool)$_POST['delete']) {
+                    $this->book->delete_book($id);
                     header("Location: index.php?action=book-list");
                     exit;
                 }
@@ -37,7 +37,7 @@ class BookController
                     $_POST['genre'],
                     trim($_POST['author']),
                     trim($_POST['description']),
-                    $_POST($_POST['book_id'])
+                    $id
                 );
                 header("Location: index.php?action=book-update");
                 exit;

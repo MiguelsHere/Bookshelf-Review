@@ -25,11 +25,14 @@ if (isset($_SESSION['user_name'])) {
 $id = $_GET['id'] ?? "0";
 
 switch ($action) {
+    case "book-list":
+        $bookController->fetch_books();
+        break;
     case "book":
         $bookController->edit_book($id);
         break;
-    case "book-list":
-        $bookController->fetch_books();
+    case "book-insert":
+        $bookController->insert_book();
         break;
     case "profile-list":
         $userController->fetch_users();
