@@ -37,6 +37,7 @@
 
                     <div>
                         <h3>Dados da conta</h4><br>
+                            <p>Para alterar o email palavra-passe insirar a palavra-passe atual e os dados que quer mudar.</p><br>
                             <label for="password">Palavra-passe:</label>
                             <input type="password" autocomplete="current-password" minlength="8" id="password" name="password"><br><br>
 
@@ -65,9 +66,17 @@
                 <p><?= htmlspecialchars($info['user_description']) ?></p>
 
                 <h4>Data de nascimento:</h4>
-                <p> <?= $info['birth_date'] ?> </p>
-
+                <p> <?= $info['birth_date'] ?> </p> <br>
+                <p>Pode criar reviews: <?= $info['can_review'] ? "Sim " : "Não"; ?></p>
+                <form action="index.php?action=profile&user_name=<?= $info['user_name'] ?>" method="post">
+                    <input type="hidden" id="user_name" name="user_name" value="<?= $info['user_name'] ?>">
+                    <input type="hidden" id="can_review" name="can_review" value="<?= $info['can_review'] ?>">
+                    <button type="submit">Alterar privilégios</button>
+                </form> <br>
                 <p>Criada em <?= $info['created_in'] ?></p>
+                <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
+
+                <?php endif ?>
             <?php endif ?>
         <?php else: ?>
             <h2>Este perfil não existe ou está privado.</h2>

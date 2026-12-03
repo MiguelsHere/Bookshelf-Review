@@ -290,7 +290,7 @@ class User
                 return false;
             }
 
-            $query = "SELECT user_name, user_description, birth_date, is_mod, created_in FROM user WHERE user_name = :user_name";
+            $query = "SELECT user_name, user_description, birth_date, is_mod, created_in, can_review FROM user WHERE user_name = :user_name";
 
             $stmt = $this->conn->prepare($query);
 
@@ -306,23 +306,23 @@ class User
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function change_review_privilege(string $email, bool $can_review): bool
+    public function change_review_privilege(string $name, int $can_review): bool
     {
         try {
             if (!Common::is_mod($this->conn)) {
                 return false;
             }
 
-            $query = "UPDATE user SET can_review = :can_review WHERE email = :email and is_mod == 0";
+            $query = "UPDATE user SET can_review = :can_review WHERE user_name = :user_name";
 
             $stmt = $this->conn->prepare($query);
 
-            $stmt->bindParam(":email", $email);
+            $stmt->bindParam(":user_name", $name);
 
             if ($can_review) {
-                $stmt->bindParam(":can_review", 0);
+                $stmt->bindValue(":can_review", 0);
             } else {
-                $stmt->bindParam(":can_review", 1);
+                $stmt->bindValue(":can_review", 1);
             }
 
             $stmt->execute();
@@ -334,6 +334,4 @@ class User
         }
         return true;
     }
-
-    //description e user_name? ban? 
 }

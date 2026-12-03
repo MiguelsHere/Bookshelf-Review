@@ -90,12 +90,14 @@ class UserController
                         $this->user->profile_update_password($_POST['new_password'], $_POST['password']);
                     }
                 }
-
-                header("Location: index.php?action=profile");
-                exit;
             }
         } elseif ($this->is_logged_in() && isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
             $info = $this->user->profile_get_info_mod($name);
+            if ($_POST) {
+                $this->user->change_review_privilege($_POST['user_name'], $_POST['can_review']);
+                header("Location: index.php?action=profile&user_name=" . $name);
+                exit;
+            }
         } else {
             $info = $this->user->profile_get_info($name);
         }
