@@ -79,12 +79,12 @@ $genres = [
             <label for="author">Autor:</label>
             <input type="text" maxlength="100" minlength="1" id="author" nome="author"> <br><br>
 
-            <label for="genre">Generos:</label><br>
-            <label class="genre">
+            <label for="genres">Generos:</label>
+            <select id="genres" name="genres">
                 <?php foreach ($genres as $genre): ?>
-                    <input type="checkbox" id="<?= $genre ?>" name="<?= $genre ?>"><span><?= $genre ?></span>
+                    <option value="<?= $genre ?>"><?= $genre ?></option>
                 <?php endforeach ?>
-            </label><br><br>
+            </select><br><br>
 
             <label for="publisher">Editora:</label>
             <input type="text" maxlength="100" minlength="1" id="publisher" nome="publisher" required> <br><br>
