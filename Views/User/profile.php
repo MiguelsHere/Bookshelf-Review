@@ -11,7 +11,7 @@
 
     <?php require_once 'Views/Common/alert.php' ?>
 
-    <main class="content">
+    <main class="profile">
         <?php if (!empty($info)): ?>
             <?php if (isset($_SESSION['user_name']) && $info['user_name'] == $_SESSION['user_name']): ?>
                 <form action="index.php?action=profile" method="post">
@@ -27,34 +27,40 @@
                     <input type="date" autocomplete="bday" id="birth" name="birth" value="<?= $info['birth_date'] ?>"><br>
 
                     <label for="public">
+                        <span>Perfil Publico</span>
                         <input type="checkbox" id="public" name="public"
                             <?php if ($info['is_public']):
                                 echo "checked=true"  ?>
                             <?php endif ?>>
-                        <span>Perfil Publico</span>
+
                     </label><br><br>
 
-                    <h3>Dados da conta</h4><br>
-                        <div>
+                    <div>
+                        <h3>Dados da conta</h4><br>
                             <label for="password">Palavra-passe:</label>
-                            <input type="password" autocomplete="current-password" minlength="8" id=password name=password><br>
+                            <input type="password" autocomplete="current-password" minlength="8" id="password" name="password"><br><br>
 
-                            <label for="email">Email:</label>
-                            <input type="email" autocomplete="email" placeholder="ex. exemplo@gmail.com" id="email" name="email" pattern="\S+" value="<?= $info['email'] ?>"><br>
+                            <label for="email">Novo Email:</label>
+                            <input type="email" autocomplete="email" placeholder="ex. exemplo@gmail.com" id="email" name="email" pattern="\S+"><br>
 
                             <label for="new_password">Nova Palavra-passe:</label>
-                            <input type="new_password" autocomplete="new-password" minlength="8" id=password name=password ><br>
+                            <input type="password" autocomplete="new-password" minlength="8" id="new_password" name="new_password"><br><br>
 
-                        </div><br>
-
-                        <button type="submit">Atualizar</button>
+                            <button type="submit">Atualizar </button>
+                    </div>
                 </form><br>
-                <p>Criada em <?= $info['created_in'] ?></p>
 
+                <?php if (!$info['can_review']): ?>
+                    <p>Está conta não pode criar mais reviews!</p>
+                <?php endif ?>
+
+                <p>Criada em <?= $info['created_in'] ?></p>
 
             <?php else: ?>
                 <h2> <?= htmlspecialchars($info['user_name']) ?></h2>
-
+                <?php if ($info['is_mod']): ?>
+                    <span>MODERADOR</span>
+                <?php endif ?>
                 <h4>Descrição:</h4>
                 <p><?= htmlspecialchars($info['user_description']) ?></p>
 
