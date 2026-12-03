@@ -216,7 +216,7 @@ class User
             $_SESSION['alert'] = "Erro. Nome de utilizador já em uso.";
             return false;
         }
-
+        $_SESSION['user_name'] = $userName;
         return true;
     }
 
