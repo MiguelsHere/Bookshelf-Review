@@ -1,3 +1,63 @@
+<?php
+$genres = [
+    'Horror',
+    'Action',
+    'Adventure',
+    'Fantasy',
+    'Science Fiction',
+    'Mystery',
+    'Thriller',
+    'Crime',
+    'Romance',
+    'Drama',
+    'Comedy',
+    'Satire',
+    'Historical Fiction',
+    'War',
+    'Western',
+    'Dystopian',
+    'Young Adult',
+    'Children',
+    'Poetry',
+    'Biography',
+    'Autobiography',
+    'Memoir',
+    'Non-Fiction',
+    'Self-Help',
+    'Philosophy',
+    'Psychology',
+    'Religion',
+    'Mythology',
+    'Fairy Tale',
+    'Folklore',
+    'Magical Realism',
+    'Urban Fantasy',
+    'Paranormal',
+    'Steampunk',
+    'Cyberpunk',
+    'Space Opera',
+    'Graphic Novel',
+    'Coming of Age',
+    'Family',
+    'Legal',
+    'Medical',
+    'Political',
+    'Espionage',
+    'Sports',
+    'Travel',
+    'Cooking',
+    'Art',
+    'Music',
+    'Science',
+    'Technology',
+    'Business',
+    'Education',
+    'Reference',
+    'Epic',
+    'Tragedy'
+];
+?>
+
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -13,37 +73,47 @@
 <body>
     <?php require_once 'Views/Common/nav.php' ?>
 
+    <?php require_once 'Views/Common/alert.php' ?>
+    
     <main class="content">
         <?php if (!empty($book)): ?>
             <h1><?= $book['title'] ?></h1>
             <h2><?= $book['author'] ?></h2>
             <h3><?= $book['genre'] ?></h3>
-            <h4><?= $book['ISBN'] ?></h3><br>
-                <p><?= $book['book_description'] ?></p><br>
-                <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
-                    <form action="index.php?action=book&id=<?= $book['book_id'] ?>" method="post">
-                        <label for="title">Titulo:</label>
-                        <input type="text" value="<?= $book['title'] ?>" max="100" min="1" id="title" nome="title" required> <br>
+            <h4><?= $book['publisher'] ?></h4>
+            <h5><?= $book['ISBN'] ?></h5><br>
+            <p><?= $book['book_description'] ?></p><br>
+            <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
+                <form action="index.php?action=book&id=<?= $book['book_id'] ?>" method="post">
+                    <label for="title">Titulo:</label>
+                    <input type="text" value="<?= $book['title'] ?>" maxlength="100" minlength="1" id="title" nome="title" required> <br><br>
 
-                        <label for="ISBN">ISBN:</label>
-                        <input type="number" value="<?= $book['ISBN'] ?>" id="ISBN" nome="ISBN" required> <br>
+                    <label for="author">Autor:</label>
+                    <input type="text" value="<?= $book['author'] ?>" maxlength="100" minlength="1" id="author" nome="author"> <br><br>
 
-                        <label for="title">Editora:</label>
-                        <input type="text" value="<?= $book['publisher'] ?>" max="100" min="1" id="publisher" nome="publisher" required> <br>
+                    <label for="genre">Generos:</label><br>
+                    <label class="genre">
+                        <?php foreach ($genres as $genre): ?>
+                            <input type="checkbox" id="<?= $genre ?>" name="<?= $genre ?>"><span><?= $genre ?></span>
+                        <?php endforeach ?>
+                    </label><br><br>
 
-                        <label for="author">Titulo:</label>
-                        <input type="text" value="<?= $book['author'] ?>" max="100" min="1" id="title" nome="title"> <br><br>
+                    <label for="publisher">Editora:</label>
+                    <input type="text" value="<?= $book['publisher'] ?>" maxlength="100" minlength="1" id="publisher" nome="publisher" required> <br><br>
 
-                        <button type="submit">Atualizar</button>
-                    </form><br>
-                    <form action="index.php?action=book&id=<?= $book['book_id'] ?>" method="post">
-                        <input type="hidden" name="delete" id="delete" value="true">
-                        <button type="submit">Apagar</button>
-                    </form>
-                <?php endif ?>
-            <?php else: ?>
-                <h1>Livro não encontrado!</h1>
+                    <label for="ISBN">ISBN:</label>
+                    <input type="number" value="<?= $book['ISBN'] ?>" id="ISBN" nome="ISBN" minlength="13" maxlength="13" required> <br><br>
+
+                    <button type="submit">Atualizar</button>
+                </form><br>
+                <form action="index.php?action=book&id=<?= $book['book_id'] ?>" method="post">
+                    <input type="hidden" name="delete" id="delete" value="true">
+                    <button type="submit">Apagar</button>
+                </form>
             <?php endif ?>
+        <?php else: ?>
+            <h1>Livro não encontrado!</h1>
+        <?php endif ?>
 
     </main>
     <?php require_once 'Views/Common/footer.php' ?>

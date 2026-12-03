@@ -27,8 +27,9 @@
             <input type="password" minlength="8" required><br>
 
             <label>
-                <input type="checkbox" id="agreement" name="agreement" required>
                 <span>Li e aceito a <a href="index.php?action=privacy" target="_blank">política de privacidade</a>.</span>
+                <input type="checkbox" id="agreement" name="agreement" required>
+                
             </label><br>
 
             <button type="submit">Registar</button>

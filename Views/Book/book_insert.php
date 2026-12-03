@@ -1,3 +1,63 @@
+<?php
+$genres = [
+    'Horror',
+    'Action',
+    'Adventure',
+    'Fantasy',
+    'Science Fiction',
+    'Mystery',
+    'Thriller',
+    'Crime',
+    'Romance',
+    'Drama',
+    'Comedy',
+    'Satire',
+    'Historical Fiction',
+    'War',
+    'Western',
+    'Dystopian',
+    'Young Adult',
+    'Children',
+    'Poetry',
+    'Biography',
+    'Autobiography',
+    'Memoir',
+    'Non-Fiction',
+    'Self-Help',
+    'Philosophy',
+    'Psychology',
+    'Religion',
+    'Mythology',
+    'Fairy Tale',
+    'Folklore',
+    'Magical Realism',
+    'Urban Fantasy',
+    'Paranormal',
+    'Steampunk',
+    'Cyberpunk',
+    'Space Opera',
+    'Graphic Novel',
+    'Coming of Age',
+    'Family',
+    'Legal',
+    'Medical',
+    'Political',
+    'Espionage',
+    'Sports',
+    'Travel',
+    'Cooking',
+    'Art',
+    'Music',
+    'Science',
+    'Technology',
+    'Business',
+    'Education',
+    'Reference',
+    'Epic',
+    'Tragedy'
+];
+?>
+
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -12,8 +72,25 @@
     <?php require_once 'Views/Common/alert.php' ?>
 
     <main class="content">
-        <form action="index.php?" method="post">
+        <form action="index.php?action=book-insert" method="post">
+            <label for="title">Titulo:</label>
+            <input type="text" maxlength="100" minlength="1" id="title" nome="title" required> <br><br>
 
+            <label for="author">Autor:</label>
+            <input type="text" maxlength="100" minlength="1" id="author" nome="author"> <br><br>
+
+            <label for="genre">Generos:</label><br>
+            <label class="genre">
+                <?php foreach ($genres as $genre): ?>
+                    <input type="checkbox" id="<?= $genre ?>" name="<?= $genre ?>"><span><?= $genre ?></span>
+                <?php endforeach ?>
+            </label><br><br>
+
+            <label for="publisher">Editora:</label>
+            <input type="text" maxlength="100" minlength="1" id="publisher" nome="publisher" required> <br><br>
+
+            <label for="ISBN">ISBN:</label>
+            <input type="number" id="ISBN" nome="ISBN" minlength="13" maxlength="13" required> <br><br>
 
             <button type="submit">Inserir Livro</button>
         </form>
