@@ -25,11 +25,12 @@ class BookController
 
         if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
             if ($_POST) {
-                if ((bool)$_POST['delete']) {
+                if ($_POST['delete']) {
                     $this->book->delete_book($id);
                     header("Location: index.php?action=book-list");
                     exit;
                 }
+                // testar
                 $this->book->update_book(
                     trim($_POST['ISBN']),
                     trim($_POST['title']),
@@ -50,7 +51,7 @@ class BookController
         include 'Views/Book/book.php';
     }
 
-    function insert_book()
+    function insert_book() // testar
     {
         if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
             if ($_POST) {

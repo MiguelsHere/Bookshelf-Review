@@ -51,7 +51,7 @@ class Book
 
     // MODERATOR
 
-    function insert_book(int $isbn, string $title, string $publisher,  $genre, string $author, string $description): bool
+    function insert_book(int $isbn, string $title, string $publisher,  $genre, string $author, string $description): bool // testar
     {
         try {
 
@@ -102,11 +102,11 @@ class Book
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
-
+        $_SESSION['alert'] = "Livro apagado com successo!";
         return true;
     }
 
-    function update_book(int $isbn, string $title, string $publisher, $genre, string $author, string $description, int $id): bool
+    function update_book(int $isbn, string $title, string $publisher, $genre, string $author, string $description, int $id): bool // testar
     {
         try {
 
@@ -134,7 +134,7 @@ class Book
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
-
+        $_SESSION['alert'] = "Livro apagado com successo!";
         return true;
     }
 }
