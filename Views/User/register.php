@@ -26,10 +26,9 @@
             <label for="password">Confirmar Palava-passe</label>
             <input type="password" minlength="8" required><br>
 
-            <label>
-                <span>Li e aceito a <a href="index.php?action=privacy" target="_blank">política de privacidade</a>.</span>
+            <label> 
                 <input type="checkbox" id="agreement" name="agreement" required>
-                
+                 <span>Li e aceito a <a href="index.php?action=privacy" target="_blank">política de privacidade</a>.</span>
             </label><br>
 
             <button type="submit">Registar</button>
