@@ -15,7 +15,8 @@ class Shelf
         try {
             $query = "SELECT book.book_id , ISBN, title, publisher, genre, author, SUM(shelf.feedback = 'LIKE') - SUM(shelf.feedback = 'DISLIKE') AS score  FROM book
             JOIN shelf ON shelf.book_id = book.book_id
-            ORDER BY SUM(shelf.feedback = 'LIKE') - SUM(shelf.feedback = 'DISLIKE') DESC";
+            ORDER BY SUM(shelf.feedback = 'LIKE') - SUM(shelf.feedback = 'DISLIKE') DESC
+            LIMIT 9";
 
             $stmt = $this->conn->prepare($query);
 
