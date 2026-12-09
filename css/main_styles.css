@@ -34,6 +34,8 @@ nav a:visited {
 }
 
 footer {
+  display: flex;
+  justify-content: space-around;
   padding-top: 4px;
   padding-bottom: 4px;
   width: 100%;
