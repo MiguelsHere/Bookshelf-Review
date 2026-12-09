@@ -19,9 +19,9 @@
         <h3>3.1 Data you give us when you create an account</h3>
         <ul>
             <li>Username. Your identifier on the platform. It must be unique and may be shown to other users. We recommend you do not use your real name.</li>
-            <li> Email address. Used to log in, verify your account, recover your password and send you service messages. It must be unique. It is never shown to other users.</li>
+            <li>Email address. Used to log in, verify your account, recover your password and send you service messages. It must be unique. It is never shown to other users.</li>
             <li>Password. We never store your password in readable form. We store only a salted, one-way hash (bcrypt), so we cannot read or recover it.</li>
-            <li>Date of birth (optional). Used to [check that you meet our minimum age / show age-appropriate content]. It is never shown to other users.</li>
+            <li>Date of birth (optional). Used to check that you meet our minimum age / show age-appropriate content. It is never shown to other users.</li>
             <li>Profile description (optional). A free-text biography you can write about yourself.</li>
         </ul>
         <h3>3.2 Data you create while using the service</h3>
@@ -79,12 +79,12 @@
         <ul>
             <li>Account, shelf, feedback and reviews: for as long as your account exists. When you delete your account, your profile, shelf entries, feedback and reviews are deleted with it.</li>
             <li>Date of birth: kept for as long as your account exists or you remove it.</li>
-            <li> Legal claims: if we need data to defend a legal claim or comply with the law, we keep it until the claim is settled or the legal period expires.</li>
+            <li>Legal claims: if we need data to defend a legal claim or comply with the law, we keep it until the claim is settled or the legal period expires.</li>
         </ul>
         <h2>9. Your rights</h2>
         <p>Under the GDPR you have the following rights:</p>
         <ul>
-            <li> Access (Article 15): to receive confirmation of whether we process your data and a copy of it.</li>
+            <li>Access (Article 15): to receive confirmation of whether we process your data and a copy of it.</li>
             <li>Rectification (Article 16): to correct inaccurate or incomplete data. You can edit most of your data in your account settings.</li>
             <li>Erasure (Article 17): to have your data deleted, for example by deleting your account.</li>
             <li> Restriction (Article 18): to ask us to limit how we use your data in certain cases.</li>
