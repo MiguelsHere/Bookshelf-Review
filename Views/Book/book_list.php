@@ -12,7 +12,7 @@
     <main class="content">
         <div class="show">
             <?php if (empty($books)): ?>
-                <h2>Ainda não há livros.</h3>
+                <h2>Ainda não há livros.</h2>
                 <?php else: ?>
                     <?php foreach ($books as $book): ?>
                         <div class="book">
