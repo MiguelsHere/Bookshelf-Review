@@ -23,7 +23,7 @@
                         </tr>
                         <?php foreach ($profiles as $profile): ?>
                             <tr>
-                                <td><a href="index.php?action=profile&user_name=<?= htmlspecialchars($profile['user_name']) ?>"><?= $profile['user_name'] ?></a></td>
+                                <td><a href="index.php?action=profile&user_name=<?= htmlspecialchars($profile['user_name']) ?>"><?= htmlspecialchars($profile['user_name']) ?></a></td>
                                 <td><?= $profile['created_in'] ?></td>
                             </tr>
                         <?php endforeach ?>
