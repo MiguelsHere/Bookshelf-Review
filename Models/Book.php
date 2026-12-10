@@ -5,6 +5,15 @@ class Book
 {
     private $conn;
 
+    // Adicionar check de $genre
+    private function is_info_valid(int $isbn, string $title, string $publisher,  $genre, string $author, string $description): bool
+    {
+        if (mb_strlen($isbn) != 13 || mb_strlen($title) > 100  || mb_strlen($publisher) > 100 || mb_strlen($author) > 100 || mb_strlen($description) > 10000) {
+            return false;
+        }
+        return true;
+    }
+
     public function __construct($db)
     {
         $this->conn = $db;
@@ -56,6 +65,10 @@ class Book
         try {
 
             if (!Common::is_mod($this->conn)) {
+                return false;
+            }
+
+            if (!$this->is_info_valid($isbn, $title, $publisher, $genre, $author, $description)) {
                 return false;
             }
 
@@ -111,6 +124,10 @@ class Book
         try {
 
             if (!Common::is_mod($this->conn)) {
+                return false;
+            }
+
+            if (!$this->is_info_valid($isbn, $title, $publisher, $genre, $author, $description)) {
                 return false;
             }
 

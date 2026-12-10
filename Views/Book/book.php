@@ -105,6 +105,9 @@ $genres = [
                     <label for="ISBN">ISBN:</label>
                     <input type="number" value="<?= $book['ISBN'] ?>" id="ISBN" nome="ISBN" minlength="13" maxlength="13" required> <br><br>
 
+                    <label for="book_description">Descrição:</label>
+                    <input type="text" value="<?= $book['book_descriptionSBN'] ?>" id="book_description" nome="book_description" minlength="1" maxlength="10000"> <br><br>
+
                     <button type="submit">Atualizar</button>
                 </form><br>
                 <form action="index.php?action=book&id=<?= $book['book_id'] ?>" method="post">

@@ -92,6 +92,9 @@ $genres = [
             <label for="ISBN">ISBN:</label>
             <input type="number" id="ISBN" nome="ISBN" minlength="13" maxlength="13" required> <br><br>
 
+            <label for="book_description">Descrição:</label>
+            <input type="text" id="book_description" nome="book_description" minlength="1" maxlength="10000"> <br><br>
+
             <button type="submit">Inserir Livro</button>
         </form>
     </main>
