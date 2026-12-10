@@ -27,4 +27,9 @@ class Common
 
         return false;
     }
+
+    static function log_error(string $text): void
+    {
+        error_log($text,3,'Logs');
+    }
 }

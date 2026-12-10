@@ -29,8 +29,7 @@ class Book
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
@@ -50,7 +49,7 @@ class Book
             $stmt->execute();
         } catch (PDOException $e) {
 
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
@@ -85,8 +84,7 @@ class Book
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -110,8 +108,7 @@ class Book
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -146,8 +143,7 @@ class Book
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }

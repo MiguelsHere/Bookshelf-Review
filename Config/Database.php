@@ -15,7 +15,7 @@ class Database
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $this->conn->exec("set names utf8mb4");
         } catch (PDOException $e) {
-            print($e->getMessage());
+            error_log($e->getMessage(), 3, 'Logs');
         }
         return $this->conn;
     }

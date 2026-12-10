@@ -23,7 +23,7 @@ class Shelf
                 return true;
             }
         } catch (PDOException $e) {
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             return false;
         }
         return true;
@@ -55,8 +55,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -85,8 +84,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -106,8 +104,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -127,8 +124,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             return null;
         }
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -145,8 +141,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
@@ -164,8 +159,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
@@ -190,8 +184,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-
-            print($e->getMessage());
+            Common::log_error($e->getMessage());
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
