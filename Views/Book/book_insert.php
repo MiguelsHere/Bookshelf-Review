@@ -74,7 +74,7 @@ $genres = [
     <main class="content">
         <form action="index.php?action=book-insert" method="post">
             <label for="title">Titulo:</label>
-            <input type="text" maxlength="100" minlength="1" id="title" nome="title" required> <br><br>
+            <input type="text" maxlength="100" minlength="1" id="title" name="title" required> <br><br>
 
             <label for="author">Autor:</label>
             <input type="text" maxlength="100" minlength="1" id="author" nome="author"> <br><br>

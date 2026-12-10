@@ -86,7 +86,7 @@ $genres = [
             <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
                 <form action="index.php?action=book&id=<?= $book['book_id'] ?>" method="post">
                     <label for="title">Titulo:</label>
-                    <input type="text" value="<?= $book['title'] ?>" maxlength="100" minlength="1" id="title" nome="title" required> <br><br>
+                    <input type="text" value="<?= $book['title'] ?>" maxlength="100" minlength="1" id="title" name="title" required> <br><br>
 
                     <label for="author">Autor:</label>
                     <input type="text" value="<?= $book['author'] ?>" maxlength="100" minlength="1" id="author" nome="author"> <br><br>
