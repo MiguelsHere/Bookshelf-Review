@@ -40,7 +40,7 @@ class UserController
         }
 
         if ($_POST) {
-            if ($this->user->register(trim($_POST['user_name']), trim($_POST['email']), $_POST['password'])) {
+            if ($this->user->register(trim($_POST['user_name']), trim($_POST['email']), $_POST['password'],$_POST['aggrement'])) {
                 header("Location: index.php?action=login");
                 exit;
             }

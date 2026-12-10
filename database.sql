@@ -1,5 +1,7 @@
 CREATE DATABASE `bookshelf_db`;
 
+USE DATABASE `bookshelf_db`;
+
 CREATE TABLE `user` (
   `user_id` BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   `user_name` VARCHAR(50) UNIQUE NOT NULL,
@@ -31,7 +33,8 @@ CREATE TABLE `book` (
   'Cooking', 'Art', 'Music', 'Science', 'Technology',
   'Business', 'Education', 'Reference', 'Epic', 'Tragedy') NOT NULL,
   `author` VARCHAR(100) DEFAULT "Desconhecido",
-  `book_description` TEXT
+  `book_description` TEXT,
+  `privacy` DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE `shelf` (

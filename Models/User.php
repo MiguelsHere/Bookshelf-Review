@@ -83,9 +83,14 @@ class User
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    function register(string $userName, string $email, string $password): bool
+    function register(string $userName, string $email, string $password, bool $consent): bool
     {
         try {
+            if(!$consent){
+                $_SESSION['alert'] = "Para-se poder registar aceite a política de privacidade.";
+                return false;
+            }
+
             if ($this->is_user_name_invalid($userName) || $this->is_password_invalid($password)) {
                 return false;
             }
