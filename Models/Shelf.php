@@ -5,6 +5,30 @@ class Shelf
 {
     private $conn;
 
+    private function can_review(): bool
+    {
+        try {
+            $query = "SELECT can_review FROM user WHERE user_id = :user_id";
+
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":user_id", $_SESSION['user_id']);
+
+            $stmt->execute();
+
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($row && $row['can_review'] == 1) {
+                $_SESSION['alert'] = "Erro. Não pode criar/atualizar reviews.";
+                return true;
+            }
+        } catch (PDOException $e) {
+            print($e->getMessage());
+            return false;
+        }
+        return true;
+    }
+
     public function __construct($db)
     {
         $this->conn = $db;
@@ -13,6 +37,10 @@ class Shelf
     function create_review(int $bookId, string $feedback, string $reviewTitle, string $review, bool $isFavorite, string $category): bool
     {
         try {
+            if (!$this->can_review()) {
+                return false;
+            }
+
             $query = "INSERT INTO shelf(user_id, book_id, feedback, review_title, review, is_favorite, user_category) VALUES(:user_id, :book_id, :feedback, :review_title, :review, :is_favorite, user_category)";
 
             $stmt = $this->conn->prepare($query);
@@ -39,6 +67,11 @@ class Shelf
     function update_review(int $shelfId, string $feedback, string $reviewTitle, string $review, bool $isFavorite, string $category): bool
     {
         try {
+
+            if (!$this->can_review()) {
+                return false;
+            }
+
             $query = "UPDATE shelf SET feedback = :feedback, review_title = :review_title, review = :review, is_favorite = :is_favorite, user_category = :user_category WHERE shelf_id = :shelf_id";
 
             $stmt = $this->conn->prepare($query);
@@ -61,14 +94,15 @@ class Shelf
         return true;
     }
 
-    function delete_review(int $shelfId): bool
+    function delete_review_self(int $shelfId): bool
     {
         try {
-            $query = "DELETE FROM shelf WHERE shelf_id = :shelf_id";
+            $query = "DELETE FROM shelf WHERE shelf_id = :shelf_id and user_id = :user_id";
 
             $stmt = $this->conn->prepare($query);
 
             $stmt->bindParam(":shelf_id", $shelfId);
+            $stmt->bindParam(":user_id", $_SESSION['user_id']);
 
             $stmt->execute();
         } catch (PDOException $e) {
@@ -136,5 +170,32 @@ class Shelf
             return null;
         }
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // MODERATOR
+
+    function delete_review(int $shelfId): bool
+    {
+        try {
+
+            if (!Common::is_mod($this->conn)) {
+                return false;
+            }
+
+            $query = "DELETE FROM shelf WHERE shelf_id = :shelf_id";
+
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":shelf_id", $shelfId);
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+
+            print($e->getMessage());
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return false;
+        }
+        $_SESSION['alert'] = "Successo. Review Apagada.";
+        return true;
     }
 }
