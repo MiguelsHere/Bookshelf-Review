@@ -134,7 +134,7 @@ class Book
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
-        $_SESSION['alert'] = "Livro apagado com successo!";
+        $_SESSION['alert'] = "Livro atualizado com successo!";
         return true;
     }
 }

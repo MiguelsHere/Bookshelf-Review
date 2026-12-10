@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-include_once 'config/Database.php';
+include_once 'Config/Database.php';
 
 include_once 'Controllers/UserController.php';
 include_once 'Controllers/BookController.php';

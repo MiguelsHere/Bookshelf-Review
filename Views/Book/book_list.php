@@ -9,6 +9,8 @@
 <body>
     <?php require_once 'Views/Common/nav.php' ?>
 
+    <?php require_once 'Views/Common/alert.php' ?>
+
     <main class="content">
         <div class="show">
             <?php if (empty($books)): ?>

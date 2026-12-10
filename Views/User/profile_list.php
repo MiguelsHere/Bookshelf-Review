@@ -11,7 +11,6 @@
 
     <?php require_once 'Views/Common/alert.php' ?>
 
-
     <main class="content">
         <div>
             <?php if (empty($profiles)): ?>
