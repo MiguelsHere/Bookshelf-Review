@@ -10,105 +10,105 @@
     <?php require_once 'Views/Common/nav.php' ?>
 
     <main class="content">
-        <h1>Privacy Policy</h1>
-        <h2>1. Who we are</h2>
-        <p>Bookshelf Review is an online platform where readers catalogue books, organise them on personal shelves and write reviews. For the purposes of the General Data Protection Regulation (EU) 2016/679 (“GDPR”), we are the controller of your personal data.</p>
-        <h2>2. What this policy covers</h2>
-        <p>This policy explains what personal data we collect when you use our website, why we collect it, the legal basis we rely on, who we share it with, how long we keep it, and what rights you have. We aim to collect only what we need to run the service.</p>
-        <h2>3. Personal data we collect</h2>
-        <h3>3.1 Data you give us when you create an account</h3>
+        <h1>Política de Privacidade</h1>
+        <h2>1. Quem somos</h2>
+        <p>O Bookshelf Review é uma plataforma online onde os leitores catalogam livros, organizam-nos em estantes pessoais e escrevem críticas. Para efeitos do Regulamento Geral sobre a Proteção de Dados (UE) 2016/679 (“RGPD”), somos o responsável pelo tratamento dos seus dados pessoais.</p>
+        <h2>2. O que abrange esta política</h2>
+        <p>Esta política explica que dados pessoais recolhemos quando utiliza o nosso website, porque os recolhemos, o fundamento jurídico em que nos baseamos, com quem os partilhamos, durante quanto tempo os conservamos e que direitos lhe assistem. Procuramos recolher apenas o que é necessário para o funcionamento do serviço.</p>
+        <h2>3. Dados pessoais que recolhemos</h2>
+        <h3>3.1 Dados que nos fornece quando cria uma conta</h3>
         <ul>
-            <li>Username. Your identifier on the platform. It must be unique and may be shown to other users. We recommend you do not use your real name.</li>
-            <li>Email address. Used to log in, verify your account, recover your password and send you service messages. It must be unique. It is never shown to other users.</li>
-            <li>Password. We never store your password in readable form. We store only a salted, one-way hash (bcrypt), so we cannot read or recover it.</li>
-            <li>Date of birth (optional). Used to check that you meet our minimum age / show age-appropriate content. It is never shown to other users.</li>
-            <li>Profile description (optional). A free-text biography you can write about yourself.</li>
+            <li>Nome de utilizador. O seu identificador na plataforma. Tem de ser único e pode ser apresentado a outros utilizadores. Recomendamos que não utilize o seu nome verdadeiro.</li>
+            <li>Endereço de email. Utilizado para iniciar sessão, verificar a sua conta, recuperar a sua palavra-passe e enviar-lhe mensagens de serviço. Tem de ser único. Nunca é apresentado a outros utilizadores.</li>
+            <li>Palavra-passe. Nunca guardamos a sua palavra-passe em formato legível. Guardamos apenas um hash unidirecional com salt (bcrypt), pelo que não a conseguimos ler nem recuperar.</li>
+            <li>Data de nascimento (opcional). Utilizada para verificar se cumpre a nossa idade mínima / mostrar conteúdos adequados à sua idade. Nunca é apresentada a outros utilizadores.</li>
+            <li>Descrição do perfil (opcional). Uma biografia em texto livre que pode escrever sobre si.</li>
         </ul>
-        <h3>3.2 Data you create while using the service</h3>
+        <h3>3.2 Dados que cria durante a utilização do serviço</h3>
         <ul>
-            <li>Your shelf: the books you add to it, the personal category you assign to each one (for example “Reading now” or “To read”), and whether you mark a book as a favourite.</li>
-            <li>Your feedback on a book: like, dislike or neither.</li>
-            <li>Your reviews: the title and text of any review you write.</li>
-            <li>Your privacy setting: whether your profile is public or private.</li>
+            <li>A sua estante: os livros que lhe adiciona, a categoria pessoal que atribui a cada um (por exemplo, “A ler” ou “Para ler”) e se marca um livro como favorito.</li>
+            <li>A sua opinião sobre um livro: gosto, não gosto ou nenhum dos dois.</li>
+            <li>As suas críticas: o título e o texto de qualquer crítica que escreva.</li>
+            <li>A sua definição de privacidade: se o seu perfil é público ou privado.</li>
         </ul>
-        <h3>3.3 Data we generate</h3>
+        <h3>3.3 Dados que geramos</h3>
         <ul>
-            <li> Registration date. </li>
-            <li> Account permissions: whether you are currently allowed to post reviews and whether you hold a moderator role.</li>
-            <li>Report counter: the number of times a review of yours has been reported by other users. (We do not record which user submitted a report.)</li>
+            <li>Data de registo.</li>
+            <li>Permissões da conta: se tem atualmente autorização para publicar críticas e se tem a função de moderador.</li>
+            <li>Contador de denúncias: o número de vezes que uma crítica sua foi denunciada por outros utilizadores. (Não registamos qual o utilizador que apresentou a denúncia.)</li>
         </ul>
-        <h3>3.4 Book catalogue information</h3>
-        <p>Book records (ISBN, title, publisher, genre, author and description) describe published works and are not personal data about you. Author names in the catalogue are public bibliographic information.</p>
-        <h3>3.5 What we do not collect</h3>
-        <p>We do not ask for your real name, phone number, home address, payment details, precise location, or any special categories of personal data.</p>
-        <h3>3.6 Sensitive information that your reading may reveal</h3>
-        <p>The books you shelve, the categories you create and the text you write in reviews or in your profile description can sometimes reveal sensitive information about you, such as religious or philosophical beliefs, political opinions, sexual orientation or health. The GDPR treats this as “special category” data (Article 9).</p>
-        <p>We do not ask for this information, and we do not use it to profile you, to target advertising or to make inferences about you. Please think carefully before including sensitive details in free-text fields or in a public profile. To the extent that content you choose to add reveals special category data, we process it on the basis of your explicit consent (Article 9(2)(a)), which you give by choosing to add that content. You can withdraw that consent at any time by editing or deleting the content, or by deleting your account.</p>
-        <h2>4. Why we use your data and our legal bases</h2>
+        <h3>3.4 Informação do catálogo de livros</h3>
+        <p>Os registos de livros (ISBN, título, editora, género, autor e descrição) descrevem obras publicadas e não são dados pessoais sobre si. Os nomes dos autores no catálogo são informação bibliográfica pública.</p>
+        <h3>3.5 O que não recolhemos</h3>
+        <p>Não lhe pedimos o seu nome verdadeiro, número de telefone, morada, dados de pagamento, localização precisa, nem quaisquer categorias especiais de dados pessoais.</p>
+        <h3>3.6 Informação sensível que as suas leituras podem revelar</h3>
+        <p>Os livros que coloca na estante, as categorias que cria e o texto que escreve nas críticas ou na descrição do perfil podem, por vezes, revelar informação sensível sobre si, como convicções religiosas ou filosóficas, opiniões políticas, orientação sexual ou saúde. O RGPD trata estes dados como dados de “categorias especiais” (artigo 9.º).</p>
+        <p>Não pedimos esta informação e não a utilizamos para elaborar perfis a seu respeito, direcionar publicidade ou fazer inferências sobre si. Pense com cuidado antes de incluir pormenores sensíveis em campos de texto livre ou num perfil público. Na medida em que o conteúdo que escolhe adicionar revele dados de categorias especiais, tratamo-lo com base no seu consentimento explícito (artigo 9.º, n.º 2, alínea a)), que dá ao escolher adicionar esse conteúdo. Pode retirar esse consentimento a qualquer momento, editando ou eliminando o conteúdo, ou eliminando a sua conta.</p>
+        <h2>4. Porque utilizamos os seus dados e quais os nossos fundamentos jurídicos</h2>
         <ul>
-            <li>Creating and managing your account (username, email, password hash, registration date). Legal basis: performance of our contract with you (Article 6(1)(b)).</li>
-            <li>Providing your shelf, favourites, categories, feedback and reviews. Legal basis: performance of our contract with you (Article 6(1)(b)).</li>
-            <li>Making your profile public. Your profile is private by default. If you switch it to public, we show the profile information described in section 5. Legal basis: your consent (Article 6(1)(a)), which you can withdraw at any time by switching the profile back to private.</li>
-            <li>Checking your age (date of birth). Legal basis: our legitimate interest in not processing children’s data without the required parental consent (Article 6(1)(f)) or your consent (Article 6(1)(a)) if you provide it voluntarily.</li>
-            <li>Moderation and community safety (reports, review permission, moderator role). We use these to handle reported content and prevent abuse. Legal basis: our legitimate interests in running a safe, lawful service (Article 6(1)(f)), and compliance with legal obligations where they apply (Article 6(1)(c)).</li>
-            <li>Security and fraud prevention (technical data, logs). Legal basis: our legitimate interests in protecting the service and its users (Article 6(1)(f)).</li>
-            <li>Service messages (account verification, password reset, important changes to the service or this policy). Legal basis: performance of our contract with you (Article 6(1)(b)).</li>
-            <li>Legal claims and compliance. To establish, exercise or defend legal claims and to comply with the law. Legal basis: Article 6(1)(c) and Article 6(1)(f).</li>
+            <li>Criação e gestão da sua conta (nome de utilizador, email, hash da palavra-passe, data de registo). Fundamento jurídico: execução do contrato consigo (artigo 6.º, n.º 1, alínea b)).</li>
+            <li>Disponibilização da sua estante, favoritos, categorias, opiniões e críticas. Fundamento jurídico: execução do contrato consigo (artigo 6.º, n.º 1, alínea b)).</li>
+            <li>Tornar o seu perfil público. O seu perfil é privado por defeito. Se o tornar público, mostramos a informação de perfil descrita na secção 5. Fundamento jurídico: o seu consentimento (artigo 6.º, n.º 1, alínea a)), que pode retirar a qualquer momento voltando a tornar o perfil privado.</li>
+            <li>Verificação da idade (data de nascimento). Fundamento jurídico: o nosso interesse legítimo em não tratar dados de crianças sem o consentimento parental exigido (artigo 6.º, n.º 1, alínea f)) ou o seu consentimento (artigo 6.º, n.º 1, alínea a)), se o fornecer voluntariamente.</li>
+            <li>Moderação e segurança da comunidade (denúncias, permissão para publicar críticas, função de moderador). Utilizamos estes dados para tratar conteúdos denunciados e prevenir abusos. Fundamento jurídico: os nossos interesses legítimos em manter um serviço seguro e lícito (artigo 6.º, n.º 1, alínea f)) e o cumprimento de obrigações jurídicas, quando aplicáveis (artigo 6.º, n.º 1, alínea c)).</li>
+            <li>Segurança e prevenção de fraude (dados técnicos, registos). Fundamento jurídico: os nossos interesses legítimos em proteger o serviço e os seus utilizadores (artigo 6.º, n.º 1, alínea f)).</li>
+            <li>Mensagens de serviço (verificação da conta, redefinição da palavra-passe, alterações importantes ao serviço ou a esta política). Fundamento jurídico: execução do contrato consigo (artigo 6.º, n.º 1, alínea b)).</li>
+            <li>Processos judiciais e cumprimento legal. Para declarar, exercer ou defender um direito num processo judicial e para cumprir a lei. Fundamento jurídico: artigo 6.º, n.º 1, alíneas c) e f).</li>
         </ul>
-        <p>We do not sell your personal data. We do not display advertising and we do not carry out profiling.</p>
-        <p>Where we rely on legitimate interests, you have the right to object (see section 9).</p>
+        <p>Não vendemos os seus dados pessoais. Não apresentamos publicidade e não elaboramos perfis.</p>
+        <p>Sempre que nos baseamos em interesses legítimos, tem o direito de se opor (ver secção 9).</p>
 
-        <h2>5. What other users can see</h2>
+        <h2>5. O que os outros utilizadores podem ver</h2>
         <ul>
-            <li>Private profile (the default). Your profile page is visible only to you and to our moderators. Other users see only your username next to any review you publish.</li>
-            <li>Public profile. Other users and visitors can see your username, profile description, shelf, favourites, categories, feedback, reviews and registration date.</li>
-            <li>Reviews. Reviews you publish are visible to all visitors / registered users together with your username, even if your profile is private.</li>
-            <li>Never visible to other users: your email address, password hash, date of birth, report counter and account permissions.</li>
+            <li>Perfil privado (por defeito). A página do seu perfil só é visível para si e para os nossos moderadores. Os outros utilizadores veem apenas o seu nome de utilizador junto de qualquer crítica que publique.</li>
+            <li>Perfil público. Os outros utilizadores e visitantes podem ver o seu nome de utilizador, descrição do perfil, estante, favoritos, categorias, opiniões, críticas e data de registo.</li>
+            <li>Críticas. As críticas que publica são visíveis para todos os visitantes, juntamente com o seu nome de utilizador, mesmo que o seu perfil seja privado.</li>
+            <li>Nunca visível para outros utilizadores: o seu endereço de email, hash da palavra-passe, data de nascimento, contador de denúncias e permissões da conta.</li>
         </ul>
-        <p>Please note that once content is public, other people may copy it, and search engines or third parties may keep copies we cannot control. If you delete your account, we remove your content from our service but cannot guarantee removal of copies made by others.</p>
-        <h2>6. Who we share your data with</h2>
-        <p>We share personal data only with the following recipients, and only as needed:</p>
+        <p>Tenha em atenção que, depois de um conteúdo se tornar público, outras pessoas podem copiá-lo, e motores de pesquisa ou terceiros podem manter cópias que não conseguimos controlar. Se eliminar a sua conta, removemos o seu conteúdo do nosso serviço, mas não podemos garantir a remoção de cópias feitas por terceiros.</p>
+        <h2>6. Com quem partilhamos os seus dados</h2>
+        <p>Só partilhamos dados pessoais com os seguintes destinatários, e apenas na medida do necessário:</p>
         <ul>
-            <li>Our moderators and administrators, who access your data on a need-to-know basis to handle reports and support requests.</li>
-            <li>Public authorities, courts and other third parties where the law requires us to disclose data, or where necessary to establish, exercise or defend legal claims.</li>
-            <li>A successor organisation, if the service is merged, sold or transferred. We would tell you beforehand and this policy would continue to apply to your data.</li>
+            <li>Os nossos moderadores e administradores, que acedem aos seus dados apenas quando necessário, para tratar denúncias e pedidos de apoio.</li>
+            <li>Autoridades públicas, tribunais e outros terceiros, quando a lei nos exija a divulgação dos dados ou quando seja necessário para declarar, exercer ou defender um direito num processo judicial.</li>
+            <li>Uma organização sucessora, se o serviço for objeto de fusão, venda ou transferência. Informá-lo-íamos previamente e esta política continuaria a aplicar-se aos seus dados.</li>
         </ul>
-        <h2>7. International transfers</h2>
-        <p>We store your data in Portugal. You can ask us for a copy of the safeguards we rely on.</p>
-        <h2>8. How long we keep your data</h2>
+        <h2>7. Transferências internacionais</h2>
+        <p>Armazenamos os seus dados em Portugal. Pode pedir-nos uma cópia das salvaguardas em que nos baseamos.</p>
+        <h2>8. Durante quanto tempo conservamos os seus dados</h2>
         <ul>
-            <li>Account, shelf, feedback and reviews: for as long as your account exists. When you delete your account, your profile, shelf entries, feedback and reviews are deleted with it.</li>
-            <li>Date of birth: kept for as long as your account exists or you remove it.</li>
-            <li>Legal claims: if we need data to defend a legal claim or comply with the law, we keep it until the claim is settled or the legal period expires.</li>
+            <li>Conta, estante, opiniões e críticas: enquanto a sua conta existir. Quando eliminar a sua conta, o seu perfil, os registos da estante, as opiniões e as críticas são eliminados com ela.</li>
+            <li>Data de nascimento: conservada enquanto a sua conta existir ou até a remover.</li>
+            <li>Processos judiciais: se precisarmos dos dados para defender um direito num processo judicial ou para cumprir a lei, conservamo-los até o processo ficar resolvido ou o prazo legal terminar.</li>
         </ul>
-        <h2>9. Your rights</h2>
-        <p>Under the GDPR you have the following rights:</p>
+        <h2>9. Os seus direitos</h2>
+        <p>Ao abrigo do RGPD, tem os seguintes direitos:</p>
         <ul>
-            <li>Access (Article 15): to receive confirmation of whether we process your data and a copy of it.</li>
-            <li>Rectification (Article 16): to correct inaccurate or incomplete data. You can edit most of your data in your account settings.</li>
-            <li>Erasure (Article 17): to have your data deleted, for example by deleting your account.</li>
-            <li> Restriction (Article 18): to ask us to limit how we use your data in certain cases.</li>
-            <li>Portability (Article 20): to receive the data you provided in a structured, commonly used, machine-readable format (JSON) and to have it transferred to another service where technically feasible.</li>
-            <li>Objection (Article 21): to object at any time to processing based on our legitimate interests.</li>
-            <li>Withdrawal of consent (Article 7(3)): to withdraw any consent you gave, at any time, without affecting the lawfulness of earlier processing.</li>
-            <li>No solely automated decisions (Article 22): see section 10.</li>
-            <li>Complaint: to lodge a complaint with a supervisory authority, in particular in the EU Member State where you live, work or where the alleged infringement took place. Comissão Nacional de Proteção de Dados (CNPD).</li>
+            <li>Acesso (artigo 15.º): obter a confirmação de que tratamos os seus dados e uma cópia dos mesmos.</li>
+            <li>Retificação (artigo 16.º): corrigir dados inexatos ou incompletos. Pode editar a maioria dos seus dados nas definições da sua conta.</li>
+            <li>Apagamento (artigo 17.º): obter a eliminação dos seus dados, por exemplo eliminando a sua conta.</li>
+            <li>Limitação (artigo 18.º): pedir-nos que limitemos a forma como utilizamos os seus dados em certos casos.</li>
+            <li>Portabilidade (artigo 20.º): receber os dados que nos forneceu num formato estruturado, de uso corrente e de leitura automática (JSON) e que sejam transmitidos a outro serviço, quando tecnicamente possível.</li>
+            <li>Oposição (artigo 21.º): opor-se, a qualquer momento, ao tratamento baseado nos nossos interesses legítimos.</li>
+            <li>Retirada do consentimento (artigo 7.º, n.º 3): retirar qualquer consentimento que tenha dado, a qualquer momento, sem comprometer a licitude do tratamento efetuado anteriormente.</li>
+            <li>Não ficar sujeito a decisões exclusivamente automatizadas (artigo 22.º): ver secção 10.</li>
+            <li>Reclamação: apresentar reclamação a uma autoridade de controlo, em especial no Estado-Membro da UE onde reside, trabalha ou onde ocorreu a alegada infração. Comissão Nacional de Proteção de Dados (CNPD).</li>
         </ul>
-        <p>How to exercise your rights. Use delete functions in your account settings or write to miguelfsmonteiro42@gmail.com. We may ask you to confirm your identity before acting on a request. We answer within one month; if your request is complex or we receive many requests, we may extend this by up to two further months and will tell you why. Exercising your rights is free of charge unless a request is manifestly unfounded or excessive.</p>
-        <h2>10. Automated decisions and moderation</h2>
-        <p>We do not take decisions that produce legal or similarly significant effects on you based solely on automated processing. Reports are reviewed by a human moderator before any action is taken against a review or an account.</p>
-        <p>If we remove your content or restrict your ability to post reviews, we will tell you the reason and explain how to contest the decision by contacting miguelfsmonteiro42@gmail.com.</p>
-        <h2>11. Security</h2>
-        <p>We protect your data with measures appropriate to the risk, including: password hashing, access limited to authorised staff on a need-to-know basis, and regular software updates.</p>
-        <p>If a personal data breach is likely to put your rights and freedoms at risk, we will notify the competent supervisory authority within 72 hours where required. If the risk is high, we will also notify you without undue delay.</p>
-        <h2>12. Children</h2>
-        <p>Our service is not intended for people under 13 years old or the lower age of digital consent set by the law of your country. We use the date of birth to check this. If we learn that an account belongs to someone under the minimum age without valid parental consent, we will delete it. If you believe a child has registered, please contact us at miguelfsmonteiro42@gmail.com.</p>
-        <h2>13. Cookies and similar technologies</h2>
-        <p>We use only strictly necessary cookies to keep you logged in and to protect your session. These do not require consent. We do not use analytics or advertising cookies.</p>
-        <h2>14. Changes to this policy</h2>
-        <p>We may update this policy from time to time. If we make a material change, we will notify you by a notice in the service at least 30 days before it takes effect. Where a change requires your consent, we will ask for it again.</p>
-        <h2>15. Contact</h2>
-        <p>For any question about this policy or your personal data, contact us at miguelfsmonteiro42@gmail.com.</p>
+        <p>Como exercer os seus direitos. Utilize as funções de eliminação nas definições da sua conta ou escreva para miguelfsmonteiro42@gmail.com. Podemos pedir-lhe que confirme a sua identidade antes de dar seguimento a um pedido. Respondemos no prazo de um mês; se o seu pedido for complexo ou se recebermos muitos pedidos, podemos prorrogar este prazo por mais dois meses e explicar-lhe-emos porquê. O exercício dos seus direitos é gratuito, a menos que um pedido seja manifestamente infundado ou excessivo.</p>
+        <h2>10. Decisões automatizadas e moderação</h2>
+        <p>Não tomamos decisões que produzam efeitos jurídicos ou o afetem significativamente de forma similar com base exclusivamente em tratamento automatizado. As denúncias são analisadas por um moderador humano antes de ser tomada qualquer medida contra uma crítica ou uma conta.</p>
+        <p>Se removermos o seu conteúdo ou restringirmos a sua possibilidade de publicar críticas, indicar-lhe-emos o motivo e explicaremos como contestar a decisão através do contacto miguelfsmonteiro42@gmail.com.</p>
+        <h2>11. Segurança</h2>
+        <p>Protegemos os seus dados com medidas adequadas ao risco, incluindo: hash das palavras-passe, acesso limitado a pessoal autorizado com base na necessidade de conhecer e atualizações regulares de software.</p>
+        <p>Se uma violação de dados pessoais for suscetível de implicar um risco para os seus direitos e liberdades, notificaremos a autoridade de controlo competente no prazo de 72 horas, quando exigido. Se o risco for elevado, notificá-lo-emos também a si, sem demora injustificada.</p>
+        <h2>12. Crianças</h2>
+        <p>O nosso serviço não se destina a pessoas com menos de 13 anos de idade ou com menos da idade de consentimento digital mais baixa estabelecida pela lei do seu país. Utilizamos a data de nascimento para verificar este requisito. Se tomarmos conhecimento de que uma conta pertence a alguém com idade inferior à idade mínima, sem consentimento parental válido, eliminá-la-emos. Se acreditar que uma criança se registou, contacte-nos através de miguelfsmonteiro42@gmail.com.</p>
+        <h2>13. Cookies e tecnologias semelhantes</h2>
+        <p>Utilizamos apenas cookies estritamente necessários para o manter autenticado e proteger a sua sessão. Estes não exigem consentimento. Não utilizamos cookies de análise nem de publicidade.</p>
+        <h2>14. Alterações a esta política</h2>
+        <p>Podemos atualizar esta política de tempos a tempos. Se fizermos uma alteração substancial, notificá-lo-emos através de um aviso no serviço com pelo menos 30 dias de antecedência relativamente à data de entrada em vigor. Se uma alteração exigir o seu consentimento, voltaremos a pedi-lo.</p>
+        <h2>15. Contacto</h2>
+        <p>Para qualquer questão sobre esta política ou sobre os seus dados pessoais, contacte-nos através de miguelfsmonteiro42@gmail.com.</p>
     </main>
 
     <?php require_once 'Views/Common/footer.php' ?>
