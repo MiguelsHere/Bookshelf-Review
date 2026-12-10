@@ -2,6 +2,12 @@
 
 class Common
 {
+    static function log_error(string $text, string $logArea): void
+    {
+        $path = "/Logs/". $logArea . "/" . date('H:i:s') . " " . date('d-m-Y') .".txt";
+        error_log($text, 3, $path);
+    }
+
     static function is_mod($conn): bool
     {
         if (isset($_SESSION['is_mod'])) {
@@ -20,16 +26,11 @@ class Common
                     return true;
                 }
             } catch (PDOException $e) {
-                print($e->getMessage());
+                self::log_error($e->getMessage(), 'Model-Common');
                 return false;
             }
         }
 
         return false;
-    }
-
-    static function log_error(string $text): void
-    {
-        error_log($text,3,'Logs');
     }
 }

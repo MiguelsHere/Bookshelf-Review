@@ -4,6 +4,7 @@ include_once 'Common.php';
 class Shelf
 {
     private $conn;
+    private const AREA = "Model-Shelf";
 
     private function can_review(): bool
     {
@@ -23,7 +24,7 @@ class Shelf
                 return true;
             }
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             return false;
         }
         return true;
@@ -55,7 +56,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -84,7 +85,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -104,7 +105,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -124,7 +125,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             return null;
         }
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -141,7 +142,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
@@ -159,7 +160,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
@@ -184,7 +185,7 @@ class Shelf
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }

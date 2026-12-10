@@ -4,6 +4,7 @@ include_once 'Common.php';
 class Book
 {
     private $conn;
+    private const AREA = "Model-Book";
 
     // Adicionar check de $genre
     private function is_info_valid(int $isbn, string $title, string $publisher,  $genre, string $author, string $description): bool
@@ -29,7 +30,7 @@ class Book
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
@@ -49,7 +50,7 @@ class Book
             $stmt->execute();
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
@@ -84,7 +85,7 @@ class Book
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -108,7 +109,7 @@ class Book
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -143,7 +144,7 @@ class Book
 
             $stmt->execute();
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }

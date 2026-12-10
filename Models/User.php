@@ -4,6 +4,7 @@ include_once 'Common.php';
 class User
 {
     private $conn;
+    private const AREA = "Models-User";
 
     private function password_check(string $password): bool
     {
@@ -23,7 +24,7 @@ class User
                 return false;
             }
         } catch (PDOException $e) {
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -75,7 +76,7 @@ class User
             }
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
@@ -86,7 +87,7 @@ class User
     function register(string $userName, string $email, string $password, bool $consent): bool
     {
         try {
-            if(!$consent){
+            if (!$consent) {
                 $_SESSION['alert'] = "Para-se poder registar aceite a política de privacidade.";
                 return false;
             }
@@ -110,7 +111,7 @@ class User
             $stmt->execute();
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro a registar conta. Tente novamente.";
             return false;
         }
@@ -143,7 +144,7 @@ class User
             }
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro a entrar na conta. Tente novamente.";
             return false;
         }
@@ -170,7 +171,7 @@ class User
             $stmt->execute();
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -189,7 +190,7 @@ class User
             $stmt->execute();
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -217,7 +218,7 @@ class User
             $stmt->execute();
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Nome de utilizador já em uso.";
             return false;
         }
@@ -247,7 +248,7 @@ class User
             $stmt->execute();
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -278,7 +279,7 @@ class User
             $stmt->execute();
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -304,7 +305,7 @@ class User
             $stmt->execute();
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
@@ -333,7 +334,7 @@ class User
             $stmt->execute();
         } catch (PDOException $e) {
 
-            Common::log_error($e->getMessage());
+            Common::log_error($e->getMessage(), self::AREA);
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return false;
         }
