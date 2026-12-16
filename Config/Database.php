@@ -15,8 +15,10 @@ class Database
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $this->conn->exec("set names utf8mb4");
         } catch (PDOException $e) {
-            $path = "/Logs/database/" . date('H:i:s') . " " . date('d-m-Y') . ".txt";
-            error_log($e->getMessage(), 3, $path);
+
+            $path = "../Logs/" . " " . date('d-m-Y') . " Database" . ".txt";
+            $info = date('H:i:s') . " " . $e->getMessage();
+            error_log($info, 3, $path);
         }
         return $this->conn;
     }
