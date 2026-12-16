@@ -4,8 +4,9 @@ class Common
 {
     static function log_error(string $text, string $logArea): void
     {
-        $path = "../Logs/" . date('H-i-s') . " " . date('d-m-Y') . " " . $logArea .".txt";
-        error_log($text, 3, $path);
+        $path = "../Logs/" . " " . date('d-m-Y') . " " . $logArea .".txt";
+        $info = date('H:i:s') . " " . $text;
+        error_log($info, 3, $path);
     }
 
     static function is_mod($conn): bool
