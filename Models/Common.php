@@ -4,8 +4,7 @@ class Common
 {
     static function log_error(string $text, string $logArea): void
     {
-        $path = "../Logs/" . date('H-i-s') . " " . date('d-m-Y') . $logArea .".txt";
-
+        $path = "../Logs/" . date('H-i-s') . " " . date('d-m-Y') . " " . $logArea .".txt";
         error_log($text, 3, $path);
     }
 
