@@ -1,6 +1,6 @@
 CREATE DATABASE `bookshelf_db`;
 
-USE DATABASE `bookshelf_db`;
+USE `bookshelf_db`;
 
 CREATE TABLE `user` (
   `user_id` BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,

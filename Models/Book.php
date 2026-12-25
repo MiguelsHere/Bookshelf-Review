@@ -79,7 +79,7 @@ class Book
             $stmt->bindParam(":ISBN", $isbn);
             $stmt->bindParam(":title", $title);
             $stmt->bindParam(":publisher", $publisher);
-            $stmt->bindParam(":genre", $genre);
+            $stmt->bindParam(":genre", join(",",$genre));
             $stmt->bindParam(":author", $author);
             $stmt->bindParam(":book_description", $description);
 
@@ -136,7 +136,7 @@ class Book
             $stmt->bindParam(":ISBN", $isbn);
             $stmt->bindParam(":title", $title);
             $stmt->bindParam(":publisher", $publisher);
-            $stmt->bindParam(":genre", $genre);
+            $stmt->bindParam(":genre", join(",",$genre));
             $stmt->bindParam(":author", $author);
             $stmt->bindParam("book_description", $description);
 

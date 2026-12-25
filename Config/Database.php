@@ -17,7 +17,7 @@ class Database
         } catch (PDOException $e) {
 
             $path = "Logs/" . " " . date('d-m-Y') . " Database" . ".txt";
-            $info = date('H:i:s') . " " . $e->getMessage();
+            $info = "[". date('H:i:s') . "] " . $e->getMessage() . "\n";
             error_log($info, 3, $path);
         }
         return $this->conn;
