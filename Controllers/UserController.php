@@ -81,7 +81,7 @@ class UserController
             $info = $this->user->profile_get_info_self();
 
             if ($_POST) {
-                $this->user->profile_update_info(trim($_POST['username']), $_POST['user_description'], $_POST['birth'], (bool)$_POST['public']);
+                $this->user->profile_update_info(trim($_POST['username']), $_POST['user_description'], $_POST['birth'],(string) $_POST['public']);
                 if ($_POST['password']) {
                     if ($_POST['email']) {
                         $this->user->profile_update_email(trim($_POST['email']), $_POST['password']);

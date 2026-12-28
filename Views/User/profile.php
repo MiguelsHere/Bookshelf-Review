@@ -37,7 +37,7 @@
 
                     <div>
                         <h3>Dados da conta</h4><br>
-                            <p>Para alterar o email palavra-passe insirar a palavra-passe atual e os dados que quer mudar.</p><br>
+                            <p>Para alterar o email e a palavra-passe insirar a palavra-passe atual e os dados que quer mudar.</p><br>
                             <label for="password">Palavra-passe:</label>
                             <input type="password" autocomplete="current-password" minlength="8" id="password" name="password"><br><br>
 

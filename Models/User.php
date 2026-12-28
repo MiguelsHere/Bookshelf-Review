@@ -84,7 +84,7 @@ class User
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    function register(string $userName, string $email, string $password,string $agrement): bool
+    function register(string $userName, string $email, string $password, string $agrement): bool
     {
         try {
             if ($agrement != "on") {
@@ -197,12 +197,22 @@ class User
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    function profile_update_info(string $userName, string $description, string $birth, bool $public): bool
+    function profile_update_info(string $userName, string $description, string $birth, string $public): bool
     {
         try {
 
             if ($this->is_user_name_invalid($userName)) {
                 return false;
+            }
+
+            if ($birth == '') {
+                $birth = null;
+            }
+            
+            if ($public == 'on'){
+                $public = 1;
+            } else {
+                $public = 0;
             }
 
             $query = "UPDATE user SET user_name = :user_name, user_description = :user_description, birth_date = :birth_date, is_public = :is_public WHERE user_id = :user_id";
@@ -212,7 +222,7 @@ class User
             $stmt->bindParam(":user_name", $userName);
             $stmt->bindParam(":user_description", $description);
             $stmt->bindParam(":birth_date", $birth);
-            $stmt->bindParam(":is_public", $public);
+            $stmt->bindValue(":is_public", $public);
             $stmt->bindParam(":user_id", $_SESSION['user_id']);
 
             $stmt->execute();
