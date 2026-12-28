@@ -84,10 +84,10 @@ class User
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    function register(string $userName, string $email, string $password, bool $consent): bool
+    function register(string $userName, string $email, string $password,string $agrement): bool
     {
         try {
-            if (!$consent) {
+            if ($agrement != "on") {
                 $_SESSION['alert'] = "Para-se poder registar aceite a política de privacidade.";
                 return false;
             }
