@@ -12,7 +12,8 @@ CREATE TABLE `user` (
   `is_public` boolean NOT NULL DEFAULT 0,
   `can_review` boolean NOT NULL DEFAULT 1,
   `is_mod` boolean NOT NULL DEFAULT 0,
-  `created_in` DATE NOT NULL DEFAULT CURRENT_DATE
+  `created_in` DATE NOT NULL DEFAULT CURRENT_DATE,
+  `privacy` DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE `book` (
@@ -33,8 +34,7 @@ CREATE TABLE `book` (
   'Cooking', 'Art', 'Music', 'Science', 'Technology',
   'Business', 'Education', 'Reference', 'Epic', 'Tragedy') NOT NULL,
   `author` VARCHAR(100) DEFAULT "Desconhecido",
-  `book_description` TEXT,
-  `privacy` DATETIME DEFAULT CURRENT_TIMESTAMP
+  `book_description` TEXT
 );
 
 CREATE TABLE `shelf` (
@@ -49,4 +49,8 @@ CREATE TABLE `shelf` (
   UNIQUE (`user_id`, `book_id`),
   FOREIGN KEY (`user_id`) REFERENCES `user`(`user_id`) ON DELETE CASCADE,
   FOREIGN KEY (`book_id`) REFERENCES `book`(`book_id`) ON DELETE CASCADE
+);
+
+INSERT INTO user ( user_id, user_name, email, password_hash, is_public, can_review, is_mod) 
+VALUES (1,'admin','admin@gmail.com','$2y$12$M1XF6ocgCih6r70ApcDpwOOrfmVf4w.BO6FPqdKdpSn4xWPWAu0Lq',1,1,1
 );
