@@ -89,23 +89,23 @@ $genres = [
                     <input type="text" value="<?= $book['title'] ?>" maxlength="100" minlength="1" id="title" name="title" required> <br><br>
 
                     <label for="author">Autor:</label>
-                    <input type="text" value="<?= $book['author'] ?>" maxlength="100" minlength="1" id="author" nome="author"> <br><br>
+                    <input type="text" value="<?= $book['author'] ?>" maxlength="100" minlength="1" id="author" name="author"> <br><br>
 
-                    <fieldset>
+                    <fieldset class="genres">
                         <legend>Generos</legend>
                         <?php foreach ($genres as $genre): ?>
-                            <label><input type=" checkbox" name="genre[]" value="<?= $genre ?>"> <?= $genre ?></label>
+                            <label><input type="checkbox" name="genre[]" value="<?= $genre ?>"> <?= $genre ?></label>
                         <?php endforeach ?>
-                    </fieldset>
+                    </fieldset><br>
 
                     <label for="publisher">Editora:</label>
                     <input type="text" value="<?= $book['publisher'] ?>" maxlength="100" minlength="1" id="publisher" nome="publisher" required> <br><br>
 
                     <label for="ISBN">ISBN:</label>
-                    <input type="number" value="<?= $book['ISBN'] ?>" id="ISBN" nome="ISBN" minlength="13" maxlength="13" required> <br><br>
+                    <input type="number" value="<?= $book['ISBN'] ?>" id="ISBN" name="ISBN" minlength="13" maxlength="13" required> <br><br>
 
                     <label for="book_description">Descrição:</label>
-                    <input type="text" value="<?= $book['book_descriptionSBN'] ?>" id="book_description" nome="book_description" minlength="1" maxlength="10000"> <br><br>
+                    <input type="text" value="<?= $book['book_descriptionSBN'] ?>" id="book_description" name="book_description" minlength="1" maxlength="10000"> <br><br>
 
                     <button type="submit">Atualizar</button>
                 </form><br>

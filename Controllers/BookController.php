@@ -51,19 +51,19 @@ class BookController
         include 'Views/Book/book.php';
     }
 
-    function insert_book() // testar
+    function insert_book()
     {
         if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
             if ($_POST) {
                 $this->book->insert_book(
-                    trim($_POST['ISBN']),
+                    (int) $_POST['ISBN'],
                     trim($_POST['title']),
                     trim($_POST['publisher']),
                     $_POST['genre'],
                     trim($_POST['author']),
                     trim($_POST['description'])
                 );
-                header("Location: index.php?action=insert_book");
+                header("Location: index.php?action=book-insert");
                 exit;
             }
         } else {

@@ -80,7 +80,7 @@ class Book
             $stmt->bindParam(":title", $title);
             $stmt->bindParam(":publisher", $publisher);
             $stmt->bindParam(":genre", join(",",$genre));
-            $stmt->bindParam(":author", $author);
+            $stmt->bindValue(":author", $author);
             $stmt->bindParam(":book_description", $description);
 
             $stmt->execute();
@@ -129,6 +129,7 @@ class Book
                 return false;
             }
 
+
             $query = "UPDATE book SET  ISBN = :ISBN, title = :title, publisher = :publisher, genre = :genre, author = :author, book_description = :book_description WHERE book_id = :book_id";
 
             $stmt = $this->conn->prepare($query);
@@ -137,8 +138,8 @@ class Book
             $stmt->bindParam(":title", $title);
             $stmt->bindParam(":publisher", $publisher);
             $stmt->bindParam(":genre", join(",",$genre));
-            $stmt->bindParam(":author", $author);
-            $stmt->bindParam("book_description", $description);
+            $stmt->bindValue(":author", $author);
+            $stmt->bindParam(":book_description", $description);
 
             $stmt->bindParam(":book_id", $id);
 

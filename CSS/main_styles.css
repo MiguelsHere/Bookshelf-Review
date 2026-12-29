@@ -87,6 +87,11 @@ footer a:visited {
   grid-template-rows: 1fr 1fr;
 }
 
+.show-options {
+  display: flex;
+  flex-direction: row;
+}
+
 .book {
   display: flex;
   flex-direction: column;
@@ -96,6 +101,12 @@ footer a:visited {
   border-width: 3px;
   border-radius: 4px;
   gap: 6px;
+}
+
+.genres {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: 1fr 1fr;
 }
 
 #sitenav {
