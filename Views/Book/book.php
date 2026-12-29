@@ -102,10 +102,10 @@ $genres = [
                     <input type="text" value="<?= $book['publisher'] ?>" maxlength="100" minlength="1" id="publisher" nome="publisher" required> <br><br>
 
                     <label for="ISBN">ISBN:</label>
-                    <input type="number" value="<?= $book['ISBN'] ?>" id="ISBN" name="ISBN" minlength="13" maxlength="13" required> <br><br>
+                    <input type="text" value="<?= $book['ISBN'] ?>" id="ISBN" name="ISBN" minlength="13" maxlength="13" required> <br><br>
 
-                    <label for="book_description">Descrição:</label>
-                    <input type="text" value="<?= $book['book_descriptionSBN'] ?>" id="book_description" name="book_description" minlength="1" maxlength="10000"> <br><br>
+                    <label for="description">Descrição:</label>
+                    <input type="text" value="<?= $book['book_description'] ?>" id="description" name="description" minlength="1" maxlength="10000"> <br><br>
 
                     <button type="submit">Atualizar</button>
                 </form><br>

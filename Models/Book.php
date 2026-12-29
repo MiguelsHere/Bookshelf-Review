@@ -6,12 +6,34 @@ class Book
     private $conn;
     private const AREA = "Model-Book";
 
-    // Adicionar check de $genre
     private function is_info_valid(int $isbn, string $title, string $publisher,  $genre, string $author, string $description): bool
     {
-        if (mb_strlen($isbn) != 13 || mb_strlen($title) > 100  || mb_strlen($publisher) > 100 || mb_strlen($author) > 100 || mb_strlen($description) > 10000) {
+        if (mb_strlen($isbn) != 13) {
+            $_SESSION['alert'] = "O ISBN tem de ter 13 digitos.";
             return false;
         }
+        
+        if (mb_strlen($title) > 100 || $title == '') {
+            $_SESSION['alert'] = "O titulo tem de ter entre 1 a 100 carateres.";
+            return false;
+        }
+        if (mb_strlen($publisher) > 100 || $publisher == '') {
+            $_SESSION['alert'] = "A editora tem de ter entre 1 a 100 carateres.";
+            return false;
+        }
+        if ($genre == null) {
+            $_SESSION['alert'] = "Selecione pelo menos um género.";
+            return false;
+        }
+        if (mb_strlen($author) > 100) {
+            $_SESSION['alert'] = "O autor só pode ter entre 1 a 100 carateres.";
+            return false;
+        }
+        if (mb_strlen($description) > 10000) {
+            $_SESSION['alert'] = "A descrição só pode ter entre 1 a 10000 carateres.";
+            return false;
+        }
+
         return true;
     }
 
@@ -72,6 +94,10 @@ class Book
                 return false;
             }
 
+            if ($author == '') {
+                $author = 'Desconhecido';
+            }
+
             $query = "INSERT INTO book(ISBN, title, publisher, genre, author,book_description) VALUES(:ISBN, :title, :publisher, :genre, :author,:book_description)";
 
             $stmt = $this->conn->prepare($query);
@@ -79,8 +105,8 @@ class Book
             $stmt->bindParam(":ISBN", $isbn);
             $stmt->bindParam(":title", $title);
             $stmt->bindParam(":publisher", $publisher);
-            $stmt->bindParam(":genre", join(",",$genre));
-            $stmt->bindValue(":author", $author);
+            $stmt->bindParam(":genre", join(",", $genre));
+            $stmt->bindParam(":author", $author);
             $stmt->bindParam(":book_description", $description);
 
             $stmt->execute();
@@ -129,6 +155,9 @@ class Book
                 return false;
             }
 
+            if ($author == '') {
+                $author = 'Desconhecido';
+            }
 
             $query = "UPDATE book SET  ISBN = :ISBN, title = :title, publisher = :publisher, genre = :genre, author = :author, book_description = :book_description WHERE book_id = :book_id";
 
@@ -137,8 +166,8 @@ class Book
             $stmt->bindParam(":ISBN", $isbn);
             $stmt->bindParam(":title", $title);
             $stmt->bindParam(":publisher", $publisher);
-            $stmt->bindParam(":genre", join(",",$genre));
-            $stmt->bindValue(":author", $author);
+            $stmt->bindParam(":genre", join(",", $genre));
+            $stmt->bindParam(":author", $author);
             $stmt->bindParam(":book_description", $description);
 
             $stmt->bindParam(":book_id", $id);

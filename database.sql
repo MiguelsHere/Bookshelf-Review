@@ -33,7 +33,7 @@ CREATE TABLE `book` (
   'Medical', 'Political', 'Espionage', 'Sports', 'Travel',
   'Cooking', 'Art', 'Music', 'Science', 'Technology',
   'Business', 'Education', 'Reference', 'Epic', 'Tragedy') NOT NULL,
-  `author` VARCHAR(100) DEFAULT "Desconhecido",
+  `author` VARCHAR(100) NOT NULL,
   `book_description` TEXT
 );
 

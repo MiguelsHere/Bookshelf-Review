@@ -30,7 +30,7 @@ class BookController
                     header("Location: index.php?action=book-list");
                     exit;
                 }
-                // testar
+
                 $this->book->update_book(
                     trim($_POST['ISBN']),
                     trim($_POST['title']),
