@@ -14,7 +14,7 @@
         <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Saepe fuga laboriosam nam quis voluptatibus ea debitis? Consectetur corrupti autem repellendus asperiores recusandae molestias, ratione eos reiciendis aliquam? Autem, voluptatem incidunt!</p><br>
         <div class="show">
             <?php if (empty($shelf)): ?>
-                <h2>Ainda não há livros.</h2>
+                <h2>Ainda não há reviews.</h2>
                 <?php else: ?>
                     <h2>Livros com as melhores reviews</h2>
                     <?php foreach ($shelf as $book): ?>
