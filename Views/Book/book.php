@@ -83,6 +83,7 @@ $genres = [
             <h4><?= $book['publisher'] ?></h4>
             <h5><?= $book['ISBN'] ?></h5><br>
             <p><?= $book['book_description'] ?></p><br>
+            <a href="index.php?action=review-book&id=<?= $book['book_id'] ?>">Criar/Editar Review</a>
             <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
                 <form action="index.php?action=book&id=<?= $book['book_id'] ?>" method="post">
                     <label for="title">Titulo:</label>

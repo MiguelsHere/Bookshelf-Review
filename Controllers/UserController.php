@@ -1,18 +1,11 @@
 <?php
 include_once 'Models/User.php';
-
+include_once 'CommonController.php';
 class UserController
 {
     private $db;
     private $user;
 
-    private function is_logged_in(): bool
-    {
-        if (!empty($_SESSION['user_id'])) {
-            return true;
-        }
-        return false;
-    }
 
     public function __construct($db)
     {
@@ -34,7 +27,7 @@ class UserController
 
     public function register()
     {
-        if ($this->is_logged_in()) {
+        if (CommonController::is_logged_in()) {
             header("Location: index.php");
             exit;
         }
@@ -53,7 +46,7 @@ class UserController
 
     public function login()
     {
-        if ($this->is_logged_in()) {
+        if (CommonController::is_logged_in()) {
             header("Location: index.php");
             exit;
         }
@@ -91,7 +84,7 @@ class UserController
                     }
                 }
             }
-        } elseif ($this->is_logged_in() && isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
+        } elseif (CommonController::is_logged_in() && isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {
             $info = $this->user->profile_get_info_mod($name);
             if ($_POST) {
                 $this->user->change_review_privilege($_POST['user_name'], $_POST['can_review']);
@@ -107,7 +100,7 @@ class UserController
 
     public function logout()
     {
-        if ($this->is_logged_in()) {
+        if (CommonController::is_logged_in()) {
             $this->user->logout();
         }
         header("Location: index.php");

@@ -25,6 +25,12 @@ if (isset($_SESSION['user_name'])) {
 $id = $_GET['id'] ?? "0";
 
 switch ($action) {
+    case "my-shelf":
+        $shelfController->my_shelf();
+        break;
+    case "review-book":
+        $shelfController->review_book($id);
+        break;
     case "book-list":
         $bookController->fetch_books();
         break;

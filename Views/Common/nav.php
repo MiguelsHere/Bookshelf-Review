@@ -4,7 +4,7 @@
         <a href="index.php?action=profile-list" title="Ir para pagina de utilizadores">Utilizadores</a>
         <a href="index.php?action=book-list" title="Ir para a página de livros">Livros</a>
         <?php if (!empty($_SESSION['user_id'])): ?>
-            <a href="" title="I para a sua Shelf">Shelf</a>
+            <a href="index.php?action=my-shelf" title="I para a sua Shelf">Shelf</a>
         <?php endif ?>
     </div>
     <div id="usernav">
