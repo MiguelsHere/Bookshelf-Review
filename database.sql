@@ -45,7 +45,6 @@ CREATE TABLE `shelf` (
   `review_title` VARCHAR(100) NOT NULL, 
   `review` TEXT,
   `is_favorite` boolean NOT NULL DEFAULT 0,
-  `user_category` VARCHAR(100),
   UNIQUE (`user_id`, `book_id`),
   FOREIGN KEY (`user_id`) REFERENCES `user`(`user_id`) ON DELETE CASCADE,
   FOREIGN KEY (`book_id`) REFERENCES `book`(`book_id`) ON DELETE CASCADE

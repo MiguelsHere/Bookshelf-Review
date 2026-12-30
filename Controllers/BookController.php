@@ -40,7 +40,7 @@ class BookController
                     trim($_POST['description']),
                     $id
                 );
-                header("Location: index.php?action=book-update");
+                header("Location: index.php?action=book&id=" . $id);
                 exit;
             }
         } else {

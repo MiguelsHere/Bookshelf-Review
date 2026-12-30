@@ -16,11 +16,11 @@ class ShelfController
     function my_shelf()
     {
         if (!CommonController::is_logged_in()) {
-            header("Location: index.php");
+            header("Location: index.php?action=login");
             exit;
         }
 
-        $shelf = $this->shelf->fetch_reviews_user($_SESSION['user_id']);
+        $shelf = $this->shelf->fetch_reviews_self($_SESSION['user_id']);
 
         include 'Views/Shelf/shelf.php';
     }
@@ -28,7 +28,7 @@ class ShelfController
     function review_book(int $id)
     {
         if (!CommonController::is_logged_in()) {
-            header("Location: index.php");
+            header("Location: index.php?action=login");
             exit;
         }
 

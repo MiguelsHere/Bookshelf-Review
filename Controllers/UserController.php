@@ -82,6 +82,9 @@ class UserController
                     if ($_POST['new_password']) {
                         $this->user->profile_update_password($_POST['new_password'], $_POST['password']);
                     }
+                }else {
+                    header("Location: index.php?action=profile");
+                    exit;
                 }
             }
         } elseif (CommonController::is_logged_in() && isset($_SESSION['is_mod']) && $_SESSION['is_mod']) {

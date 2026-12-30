@@ -30,7 +30,7 @@ class Shelf
         return true;
     }
 
-    private function is_info_valid(string $feedback, string $reviewTitle, string $review, string $category): bool
+    private function is_info_valid(string $feedback, string $reviewTitle, string $review): bool
     {
         if ($feedback != "LIKE" && $feedback != "DISLIKE" && $feedback != "NEITHER") {
             $_SESSION['alert'] = "A review tem de ter feedback";
@@ -41,11 +41,7 @@ class Shelf
             return false;
         }
         if (strlen($review) > 10000) {
-            $_SESSION['alert'] = "A review tem de ter entre 1 a 10000 carateres.";
-            return false;
-        }
-        if (strlen($category) > 100) {
-            $_SESSION['alert'] = "A categoria tem de ter entre 1 a 100 carateres.";
+            $_SESSION['alert'] = "A review pode ter no máximo 10000 carateres.";
             return false;
         }
 
@@ -57,18 +53,18 @@ class Shelf
         $this->conn = $db;
     }
 
-    function create_review(int $bookId, string $feedback, string $reviewTitle, string $review, bool $isFavorite, string $category): bool
+    function create_review(int $bookId, string $feedback, string $reviewTitle, string $review, bool $isFavorite): bool
     {
         try {
             if (!$this->can_review()) {
                 return false;
             }
 
-            if (!$this->is_info_valid($feedback, $reviewTitle, $review, $category)) {
+            if (!$this->is_info_valid($feedback, $reviewTitle, $review)) {
                 return false;
             }
 
-            $query = "INSERT INTO shelf(user_id, book_id, feedback, review_title, review, is_favorite, user_category) VALUES(:user_id, :book_id, :feedback, :review_title, :review, :is_favorite, user_category)";
+            $query = "INSERT INTO shelf(user_id, book_id, feedback, review_title, review, is_favorite) VALUES(:user_id, :book_id, :feedback, :review_title, :review, :is_favorite)";
 
             $stmt = $this->conn->prepare($query);
 
@@ -76,9 +72,8 @@ class Shelf
             $stmt->bindParam(":book_id", $bookId);
             $stmt->bindParam(":feedback", $feedback);
             $stmt->bindParam(":review_title", $reviewTitle);
-            $stmt->bindParam(":review", $review);
+            $stmt->bindValue(":review", $review);
             $stmt->bindParam(":is_favorite", $isFavorite);
-            $stmt->bindParam(":user_category", $category);
 
             $stmt->execute();
         } catch (PDOException $e) {
@@ -90,7 +85,7 @@ class Shelf
         return true;
     }
 
-    function update_review(int $shelfId, string $feedback, string $reviewTitle, string $review, bool $isFavorite, string $category): bool
+    function update_review(int $shelfId, string $feedback, string $reviewTitle, string $review, bool $isFavorite): bool
     {
         try {
 
@@ -98,8 +93,12 @@ class Shelf
                 return false;
             }
 
-            if (!$this->is_info_valid($feedback, $reviewTitle, $review, $category)) {
+            if (!$this->is_info_valid($feedback, $reviewTitle, $review)) {
                 return false;
+            }
+
+            if ($review == '') {
+                $review = null;
             }
 
             $query = "UPDATE shelf SET feedback = :feedback, review_title = :review_title, review = :review, is_favorite = :is_favorite, user_category = :user_category WHERE shelf_id = :shelf_id";
@@ -108,9 +107,8 @@ class Shelf
 
             $stmt->bindParam(":feedback", $feedback);
             $stmt->bindParam(":review_title", $reviewTitle);
-            $stmt->bindParam(":review", $review);
+            $stmt->bindValue(":review", $review);
             $stmt->bindParam(":is_favorite", $isFavorite);
-            $stmt->bindParam(":user_category", $category);
             $stmt->bindParam(":shelf_id", $shelfId);
 
             $stmt->execute();
@@ -179,7 +177,8 @@ class Shelf
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    function fetch_reviews_user(int $userid)
+    // Muda isto com o join
+    function fetch_reviews_self(int $userid)
     {
         try {
             $query = "SELECT * FROM shelf WHERE user_id = :user_id";
