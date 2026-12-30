@@ -12,7 +12,6 @@ class Book
             $_SESSION['alert'] = "O ISBN tem de ter 13 digitos.";
             return false;
         }
-        
         if (mb_strlen($title) > 100 || $title == '') {
             $_SESSION['alert'] = "O titulo tem de ter entre 1 a 100 carateres.";
             return false;
@@ -21,9 +20,74 @@ class Book
             $_SESSION['alert'] = "A editora tem de ter entre 1 a 100 carateres.";
             return false;
         }
-        if ($genre == null) {
+        if ($genre == null || !is_array($genre)) {
             $_SESSION['alert'] = "Selecione pelo menos um género.";
             return false;
+        }
+
+        $GENRES = [
+            'Terror',
+            'Ação',
+            'Aventura',
+            'Fantasia',
+            'Ficção Científica',
+            'Mistério',
+            'Thriller',
+            'Policial',
+            'Romântico',
+            'Drama',
+            'Comédia',
+            'Sátira',
+            'Ficção Histórica',
+            'Guerra',
+            'Western',
+            'Distopia',
+            'Jovem Adulto',
+            'Infantil',
+            'Poesia',
+            'Biografia',
+            'Autobiografia',
+            'Memórias',
+            'Não Ficção',
+            'Autoajuda',
+            'Filosofia',
+            'Psicologia',
+            'Religião',
+            'Mitologia',
+            'Conto de Fadas',
+            'Folclore',
+            'Realismo Mágico',
+            'Fantasia Urbana',
+            'Paranormal',
+            'Steampunk',
+            'Cyberpunk',
+            'Ópera Espacial',
+            'Novela Gráfica',
+            'Romance de Formação',
+            'Família',
+            'Jurídico',
+            'Médico',
+            'Político',
+            'Espionagem',
+            'Desporto',
+            'Viagens',
+            'Culinária',
+            'Arte',
+            'Música',
+            'Ciência',
+            'Tecnologia',
+            'Negócios',
+            'Educação',
+            'Referência',
+            'Épico',
+            'Tragédia'
+        ];
+
+        foreach ($genre as $validgenre) {
+            if (!in_array($validgenre, $GENRES, true)) {
+                $_SESSION['alert'] = "Erro. Género/s inválido/s";
+                return false;
+            }
         }
         if (mb_strlen($author) > 100) {
             $_SESSION['alert'] = "O autor só pode ter entre 1 a 100 carateres.";

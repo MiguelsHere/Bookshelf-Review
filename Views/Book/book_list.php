@@ -26,11 +26,11 @@
                 <?php foreach ($books as $book): ?>
                     <div class="book">
                         <a href="index.php?action=book&id=<?= $book['book_id'] ?>">
-                            <h3><?= htmlspecialchars($book['title']) ?></h4>
+                            <h4><?= htmlspecialchars($book['title']) ?></h4>
                         </a>
-                        <h4><?= htmlspecialchars($book['author']) ?></h4>
-                        <h4><?= htmlspecialchars($book['genre']) ?></h4>
-                        <h5><?= htmlspecialchars($book['publisher']) ?></h5>
+                        <h5><?= htmlspecialchars($book['author']) ?></h5>
+                        <h5><?= htmlspecialchars($book['genre']) ?></h5>
+                        <h6><?= htmlspecialchars($book['publisher']) ?></h6>
                         <h6><?= htmlspecialchars($book['ISBN']) ?></h6>
                     </div>
                 <?php endforeach ?>

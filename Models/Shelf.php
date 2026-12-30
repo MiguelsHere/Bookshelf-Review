@@ -30,6 +30,28 @@ class Shelf
         return true;
     }
 
+    private function is_info_valid(string $feedback, string $reviewTitle, string $review, string $category): bool
+    {
+        if ($feedback != "LIKE" && $feedback != "DISLIKE" && $feedback != "NEITHER") {
+            $_SESSION['alert'] = "A review tem de ter feedback";
+            return false;
+        }
+        if (strlen($reviewTitle) > 100 || $reviewTitle == '') {
+            $_SESSION['alert'] = "A review tem de ter um titulo entre 1 a 100 carateres.";
+            return false;
+        }
+        if (strlen($review) > 10000) {
+            $_SESSION['alert'] = "A review tem de ter entre 1 a 10000 carateres.";
+            return false;
+        }
+        if (strlen($category) > 100) {
+            $_SESSION['alert'] = "A categoria tem de ter entre 1 a 100 carateres.";
+            return false;
+        }
+
+        return true;
+    }
+
     public function __construct($db)
     {
         $this->conn = $db;
@@ -39,6 +61,10 @@ class Shelf
     {
         try {
             if (!$this->can_review()) {
+                return false;
+            }
+
+            if (!$this->is_info_valid($feedback, $reviewTitle, $review, $category)) {
                 return false;
             }
 
@@ -69,6 +95,10 @@ class Shelf
         try {
 
             if (!$this->can_review()) {
+                return false;
+            }
+
+            if (!$this->is_info_valid($feedback, $reviewTitle, $review, $category)) {
                 return false;
             }
 

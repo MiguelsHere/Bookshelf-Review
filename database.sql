@@ -41,7 +41,7 @@ CREATE TABLE `shelf` (
   `shelf_id` BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   `user_id` BIGINT UNSIGNED NOT NULL,
   `book_id` BIGINT UNSIGNED NOT NULL,
-  `feedback` ENUM("LIKE","DISLIKE","NEITHER"),
+  `feedback` ENUM("LIKE","DISLIKE","NEITHER") NOT NULL,
   `review_title` VARCHAR(100) NOT NULL, 
   `review` TEXT,
   `is_favorite` boolean NOT NULL DEFAULT 0,

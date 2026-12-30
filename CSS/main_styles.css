@@ -3,10 +3,6 @@
   margin: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 nav {
   width: 100%;
   background-color: cyan;
@@ -83,7 +79,7 @@ footer a:visited {
 
 .show {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   grid-template-rows: 1fr 1fr;
 }
 
