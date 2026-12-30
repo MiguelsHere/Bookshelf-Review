@@ -51,6 +51,6 @@ CREATE TABLE `shelf` (
   FOREIGN KEY (`book_id`) REFERENCES `book`(`book_id`) ON DELETE CASCADE
 );
 
-INSERT INTO user ( user_id, user_name, email, password_hash, is_public, can_review, is_mod) 
-VALUES (1,'admin','admin@gmail.com','$2y$12$M1XF6ocgCih6r70ApcDpwOOrfmVf4w.BO6FPqdKdpSn4xWPWAu0Lq',1,1,1
+INSERT INTO user ( user_id, user_name, email, password_hash, can_review, is_mod) 
+VALUES (1,'admin','admin@gmail.com','$2y$12$M1XF6ocgCih6r70ApcDpwOOrfmVf4w.BO6FPqdKdpSn4xWPWAu0Lq',1,1
 );
