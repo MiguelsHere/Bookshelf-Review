@@ -12,9 +12,16 @@
     <?php require_once 'Views/Common/alert.php' ?>
 
     <main class="content">
+        <div class="show-options">
+            <form action="index.php?action=profile-list" method="post" class="form-options">
+                <label for="filter">Procurar:</label>
+                <input type="text" name="filter" id="filter" maxlength="50">
+                <button type="submit">Filtar</button>
+            </form>
+        </div><br>
         <div>
             <?php if (empty($profiles)): ?>
-                <h2>Ainda não há perfis publicos.</h3>
+                <h2>Perfis não encontrados.</h3>
                 <?php else: ?>
                     <table class="profiles">
                         <tr>

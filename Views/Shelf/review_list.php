@@ -14,7 +14,7 @@
     <main class="content">
         <div class="show-options">
             <a href="index.php?action=review-book&id=<?= $id ?>">Criar/Editar Review</a><br><br>
-        </div><br>
+        </div>
 
 
         <div class="show">

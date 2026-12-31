@@ -22,6 +22,12 @@ class UserController
     {
         $profiles = $this->user->fetch_users();
 
+        if ($_POST['filter']) {
+
+            $profiles = $this->user->fetch_users_filter($_POST['filter']);
+
+        }
+
         include 'Views/User/profile_list.php';
     }
 

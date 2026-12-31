@@ -84,6 +84,38 @@ class User
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function fetch_users_filter(string $filter)
+    {
+        try {
+            if (Common::is_mod($this->conn)) {
+                $query = "SELECT user_name, created_in FROM user
+                WHERE user_name LIKE :filter_name";
+
+                $stmt = $this->conn->prepare($query);
+
+                $stmt->bindValue(":filter_name", "%" . $filter . "%");
+
+                $stmt->execute();
+            } else {
+                $query = "SELECT user_name, created_in FROM user
+                WHERE is_public = 1 AND user_name LIKE :filter_name";
+
+                $stmt = $this->conn->prepare($query);
+
+                $stmt->bindValue(":filter_name", "%" . $filter . "%");
+
+                $stmt->execute();
+            }
+        } catch (PDOException $e) {
+
+            Common::log_error($e->getMessage(), self::AREA);
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return null;
+        }
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     function register(string $userName, string $email, string $password, string $agrement): bool
     {
         try {
@@ -208,8 +240,8 @@ class User
             if ($birth == '') {
                 $birth = null;
             }
-            
-            if ($public == 'on'){
+
+            if ($public == 'on') {
                 $public = 1;
             } else {
                 $public = 0;
