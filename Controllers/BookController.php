@@ -43,10 +43,7 @@ class BookController
                 header("Location: index.php?action=book&id=" . $id);
                 exit;
             }
-        } else {
-            header("Location: index.php");
-            exit;
-        }
+        } 
 
         include 'Views/Book/book.php';
     }

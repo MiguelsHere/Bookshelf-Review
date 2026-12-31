@@ -28,21 +28,21 @@
                 <fieldset>
                     <legend>Gostou do livro?</legend>
                     <label>
-                        <input type="radio" name="feedback" value="LIKE"> Gostei
+                        <input type="radio" name="feedback" value="LIKE"<?php if ($_SESSION['feedback'] == "LIKE"){echo "checked";} ?>> Gostei
                     </label>
 
                     <label>
-                        <input type="radio" name="feedback" value="NEITHER" required> Mais ou Menos
+                        <input type="radio" name="feedback" value="NEITHER" required<?php if ($_SESSION['feedback'] == "NEITHER"){echo "checked";} ?>> Mais ou Menos
                     </label>
 
                     <label>
-                        <input type="radio" name="feedback" value="DISLIKE"> Não Gostei
+                        <input type="radio" name="feedback" value="DISLIKE"<?php if ($_SESSION['feedback'] == "DISLIKE"){echo "checked";} ?>> Não Gostei
                     </label>
-                </fieldset>
+                </fieldset><br>
                 <label>
-                    <input type="checkbox" id="favorite" name="favorite" required>
+                    <input type="checkbox" id="favorite" name="favorite" required<?php if ($_SESSION['favorite'] == 1){echo "checked";} ?>>
                     <span>Favorito</span>
-                </label><br>
+                </label><br><br>
 
                 <button type="submit">Criar/Atualizar Review</button>
             </form><br>

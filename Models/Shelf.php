@@ -183,7 +183,7 @@ class Shelf
             $_SESSION['alert'] = "Erro. Tente novamente.";
             return null;
         }
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     function fetch_reviews_self()
