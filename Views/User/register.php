@@ -24,12 +24,12 @@
             <label for="password">Palavra-passe:</label>
             <input type="password" autocomplete="new-password" minlength="8" id=password name=password required><br>
 
-            <label for="password">Confirmar Palava-passe</label>
-            <input type="password" minlength="8" required><br>
+            <label for="password">Confirmar Palavra-passe</label>
+            <input type="password" minlength="8" id="confirm-password" name="confirm-password" required><br>
 
-            <label> 
+            <label>
                 <input type="checkbox" id="agreement" name="agreement" required>
-                 <span>Li e aceito a <a href="index.php?action=privacy" target="_blank">política de privacidade</a>.</span>
+                <span>Li e aceito a <a href="index.php?action=privacy" target="_blank">política de privacidade</a>.</span>
             </label><br><br>
 
             <button type="submit">Registar</button>
@@ -38,6 +38,9 @@
     </form>
 
     <?php require_once 'Views/Common/footer.php' ?>
+
+    <script src="Views/User/password.js"></script>
+
 </body>
 
 </html>

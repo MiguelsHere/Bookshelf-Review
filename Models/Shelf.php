@@ -121,7 +121,7 @@ class Shelf
                 $isFavorite = 0;
             }
 
-            $query = "UPDATE shelf SET feedback = :feedback, review_title = :review_title, review = :review, is_favorite = :is_favorite, user_category = :user_category 
+            $query = "UPDATE shelf SET feedback = :feedback, review_title = :review_title, review = :review, is_favorite = :is_favorite 
             WHERE book_id = :book_id AND user_id = :user_id";
 
             $stmt = $this->conn->prepare($query);
