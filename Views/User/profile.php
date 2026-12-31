@@ -18,13 +18,13 @@
 
                     <h3>Dados do Perfil</h3><br>
                     <label for="username">Nome de Utilizador:</label>
-                    <input type="text" autocomplete="username" placeholder="ex. IloveFantasia" minlength="3" maxlength="50" id="username" name="username" value="<?= htmlspecialchars($info['user_name']) ?>" required pattern="\S+"><br>
+                    <input type="text" autocomplete="username" placeholder="ex. IloveFantasia" minlength="3" maxlength="50" id="username" name="username" value="<?= htmlspecialchars($info['user_name']) ?>" required pattern="\S+"><br><br>
 
-                    <label for="user_description">Descrição:</label>
-                    <textarea id="user_description" name="user_description"><?= htmlspecialchars($info['user_description']) ?></textarea><br>
+                    <label for="user_description">Descrição:</label><br>
+                    <textarea id="user_description" name="user_description"><?= htmlspecialchars($info['user_description']) ?></textarea><br><br>
 
                     <label for="birth">Data de nascimento:</label>
-                    <input type="date" autocomplete="bday" id="birth" name="birth" value="<?= $info['birth_date'] ?>"><br>
+                    <input type="date" autocomplete="bday" id="birth" name="birth" value="<?= $info['birth_date'] ?>"><br><br>
 
                     <label for="public">
                         <span>Perfil Publico</span>

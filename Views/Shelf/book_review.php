@@ -18,7 +18,7 @@
             <h3><?= $shelf['genre'] ?></h3>
             <h4><?= $shelf['publisher'] ?></h4>
             <h5><?= $shelf['ISBN'] ?></h5><br>
-            <form action="index.php?action=book-review&id=<?= $id ?>" method="post">
+            <form action="index.php?action=review-book&id=<?= $id ?>" method="post">
                 <label for="title">Titulo da Review:</label>
                 <input type="text" value="<?= $shelf['review_title'] ?>" maxlength="100" minlength="1" id="review_title" name="review_title" required> <br><br>
 
@@ -40,13 +40,13 @@
                     </label>
                 </fieldset><br>
                 <label>
-                    <input type="checkbox" id="favorite" name="favorite" required<?php if ($_SESSION['favorite'] == 1){echo "checked";} ?>>
+                    <input type="checkbox" id="favorite" name="favorite" <?php if ($_SESSION['favorite'] == 1){echo "checked";} ?>>
                     <span>Favorito</span>
                 </label><br><br>
 
                 <button type="submit">Criar/Atualizar Review</button>
             </form><br>
-            <form action="index.php?action=book-review&id=<?= $id ?>" method="post">
+            <form action="index.php?action=review-book&id=<?= $id ?>" method="post">
                 <input type="hidden" name="delete" id="delete" value="true">
                 <button type="submit">Apagar</button>
             </form>

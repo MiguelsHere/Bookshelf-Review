@@ -24,7 +24,15 @@ if (isset($_SESSION['user_name'])) {
 
 $id = $_GET['id'] ?? "0";
 
+$shelf = $_GET['shelf'] ?? "0";
+
 switch ($action) {
+    case "see-review":
+        $shelfController->see_review($shelf);
+        break;
+    case "review-list":
+        $shelfController->list_reviews($id);
+        break;
     case "my-shelf":
         $shelfController->my_shelf();
         break;

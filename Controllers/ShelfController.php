@@ -32,7 +32,7 @@ class ShelfController
             exit;
         }
 
-        $shelf = $this->shelf->fetch_review_book($id);
+        $shelf = $this->shelf->fetch_review_edit($id);
 
         if ($_POST) {
             if ($_POST['delete']) {
@@ -40,12 +40,28 @@ class ShelfController
                 header("Location: index.php?action=book-list");
                 exit;
             }
-            $this->shelf->create_review($id, $_POST['feedback'], trim($_POST['review_title']), trim($_POST['eview']), $_POST['favorite']);
+            $this->shelf->create_review($id, $_POST['feedback'], trim($_POST['review_title']), trim($_POST['review']), $_POST['favorite']);
             header("Location: index.php?action=review-book&id=" . $id);
             exit;
         }
 
         include 'Views/Shelf/book_review.php';
+    }
+
+    function list_reviews(int $id) {
+        
+        $shelf = $this->shelf->fetch_reviews_book($id);
+
+        
+        include 'Views/Shelf/review_list.php';
+    }
+
+    function see_review(int $shelfId){
+
+        $shelf = $this->shelf->fetch_reviews_book($shelfId);
+
+
+        include 'Views/Shelf/see_review.php';
     }
 
     function list_most_liked()

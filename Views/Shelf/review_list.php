@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <?php require_once 'Views/Common/head.php' ?>
+    <title>Bookshelf Review: Reviews</title>
+</head>
+
+<body>
+    <?php require_once 'Views/Common/nav.php' ?>
+
+    <?php require_once 'Views/Common/alert.php' ?>
+
+    <main class="content">
+        <a href="index.php?action=review-book&id=<?= $id ?>">Criar/Editar Review</a><br><br>
+        <div class="show">
+            <?php if (empty($shelf)): ?>
+                <h2>Ainda não há reviews deste livro.</h2>
+            <?php else: ?>
+                <?php foreach ($shelf as $review): ?>
+                    <div class="book">
+                        <a href="index.php?action=see-review&shelf=<?= $review['shelf_id'] ?>"><?= htmlspecialchars($review['title']) ?></a>
+                        <h4><?= htmlspecialchars($review['review_title']) ?></h4>
+                        <h5><?= $review['feedback'] ?></h5>
+                    </div>
+                <?php endforeach ?>
+            <?php endif ?>
+        </div>
+    </main>
+    <?php require_once 'Views/Common/footer.php' ?>
+</body>
+
+</html>

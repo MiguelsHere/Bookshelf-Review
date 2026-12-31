@@ -83,7 +83,7 @@ $genres = [
             <h4><?= $book['publisher'] ?></h4>
             <h5><?= $book['ISBN'] ?></h5><br>
             <p><?= $book['book_description'] ?></p><br>
-            <a href="index.php?action=review-book&id=<?= $book['book_id'] ?>">Criar/Editar Review</a><br><br>
+            <a href="index.php?action=review-list&id=<?= $book['book_id'] ?>">Ver reviews</a><br><br>
             <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
                 <form action="index.php?action=book&id=<?= $book['book_id'] ?>" method="post">
                     <label for="title">Titulo:</label>
@@ -105,9 +105,9 @@ $genres = [
                     <label for="ISBN">ISBN:</label>
                     <input type="text" value="<?= $book['ISBN'] ?>" id="ISBN" name="ISBN" minlength="13" maxlength="13" required> <br><br>
 
-                    <label for="description">Descrição:</label>
-                    <input type="text" value="<?= $book['book_description'] ?>" id="description" name="description" minlength="1" maxlength="10000"> <br><br>
-
+                    <label for="description">Descrição:</label><br>
+                    <textarea value="" id="description" name="description" minlength="1" maxlength="10000"><?= $book['book_description'] ?> </textarea><br><br>
+ 
                     <button type="submit">Atualizar</button>
                 </form><br>
                 <form action="index.php?action=book&id=<?= $book['book_id'] ?>" method="post">

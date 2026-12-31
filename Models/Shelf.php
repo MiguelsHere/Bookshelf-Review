@@ -53,7 +53,7 @@ class Shelf
         $this->conn = $db;
     }
 
-    function create_review(int $bookId, string $feedback, string $reviewTitle, string $review, bool $isFavorite): bool
+    function create_review(int $bookId, string $feedback, string $reviewTitle, string $review, $isFavorite): bool
     {
         try {
             if (!$this->can_review()) {
@@ -66,6 +66,14 @@ class Shelf
 
             if ($review == '') {
                 $review = null;
+            }
+
+            if ($isFavorite == "on") {
+                $isFavorite = 1;
+            }
+
+            if ($isFavorite == null) {
+                $isFavorite = 0;
             }
 
             $query = "INSERT INTO shelf(user_id, book_id, feedback, review_title, review, is_favorite) VALUES(:user_id, :book_id, :feedback, :review_title, :review, :is_favorite)";
@@ -77,7 +85,7 @@ class Shelf
             $stmt->bindParam(":feedback", $feedback);
             $stmt->bindParam(":review_title", $reviewTitle);
             $stmt->bindValue(":review", $review);
-            $stmt->bindParam(":is_favorite", $isFavorite);
+            $stmt->bindValue(":is_favorite", $isFavorite);
 
             $stmt->execute();
         } catch (PDOException $e) {
@@ -89,7 +97,7 @@ class Shelf
         return true;
     }
 
-    function update_review(int $bookId, string $feedback, string $reviewTitle, string $review, bool $isFavorite): bool
+    function update_review(int $bookId, string $feedback, string $reviewTitle, string $review, $isFavorite): bool
     {
         try {
 
@@ -105,15 +113,25 @@ class Shelf
                 $review = null;
             }
 
-            $query = "UPDATE shelf SET feedback = :feedback, review_title = :review_title, review = :review, is_favorite = :is_favorite, user_category = :user_category WHERE shelf_id = :shelf_id";
+            if ($isFavorite == "on") {
+                $isFavorite = 1;
+            }
+
+            if ($isFavorite == null) {
+                $isFavorite = 0;
+            }
+
+            $query = "UPDATE shelf SET feedback = :feedback, review_title = :review_title, review = :review, is_favorite = :is_favorite, user_category = :user_category 
+            WHERE book_id = :book_id AND user_id = :user_id";
 
             $stmt = $this->conn->prepare($query);
 
             $stmt->bindParam(":feedback", $feedback);
             $stmt->bindParam(":review_title", $reviewTitle);
             $stmt->bindValue(":review", $review);
-            $stmt->bindParam(":is_favorite", $isFavorite);
-            $stmt->bindParam(":shelf_id", $shelfId);
+            $stmt->bindValue(":is_favorite", $isFavorite);
+            $stmt->bindParam(":book_id", $bookId);
+            $stmt->bindParam(":user_id", $_SESSION['user_id']);
 
             $stmt->execute();
         } catch (PDOException $e) {
@@ -163,7 +181,7 @@ class Shelf
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    function fetch_review_book(int $bookId)
+    function fetch_review_edit(int $bookId)
     {
         try {
             $query = "SELECT book.book_id, book.ISBN, book.title, book.publisher, book.genre, book.author,
@@ -184,6 +202,31 @@ class Shelf
             return null;
         }
         return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    function fetch_review(int $shelfId){
+
+
+    }
+
+    function fetch_reviews_book(int $bookId)
+    {
+        try {
+            $query = "SELECT shelf_id, review_title, feedback
+            FROM shelf 
+            WHERE book_id = :book_id";
+
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":book_id", $bookId);
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+            Common::log_error($e->getMessage(), self::AREA);
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return null;
+        }
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     function fetch_reviews_self()
