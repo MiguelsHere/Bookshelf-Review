@@ -40,7 +40,7 @@
                     <input type="radio" name="feedback" value="DISLIKE" <?php if ($shelf['feedback'] == "DISLIKE") {echo "checked";} ?>> Não Gostei
                 </label><br><br>
                 <label>
-                    <input type="checkbox" id="favorite" name="favorite" <?php if ($shelf['favorite'] == 1) {echo "checked";} ?>>
+                    <input type="checkbox" id="favorite" name="favorite" <?php if ($shelf['is_favorite'] == 1) {echo "checked";} ?>>
                     <span>Favorito</span>
                 </label><br><br>
                 <?php if ($shelf['review_title']): ?>

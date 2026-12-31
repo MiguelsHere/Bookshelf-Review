@@ -22,6 +22,11 @@ class ShelfController
 
         $shelf = $this->shelf->fetch_reviews_self();
 
+        if ($_POST['favorite']) {
+
+            $shelf = $this->shelf->fetch_reviews_favorite();
+        }
+
         include 'Views/Shelf/shelf.php';
     }
 
@@ -40,7 +45,7 @@ class ShelfController
                 header("Location: index.php?action=book-list");
                 exit;
             }
-            if ($_POST['update']){
+            if ($_POST['update']) {
                 $this->shelf->update_review($id, $_POST['feedback'], trim($_POST['review_title']), trim($_POST['review']), $_POST['favorite']);
                 header("Location: index.php?action=book-list");
                 exit;
@@ -58,11 +63,10 @@ class ShelfController
     {
 
         $shelf = $this->shelf->fetch_reviews_book($id);
-        
+
         if ($_POST['feedback']) {
 
             $shelf = $this->shelf->fetch_reviews_filter($id, $_POST['feedback']);
-
         }
 
         include 'Views/Shelf/review_list.php';

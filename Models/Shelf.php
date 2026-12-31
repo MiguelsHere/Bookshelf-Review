@@ -276,9 +276,29 @@ class Shelf
     function fetch_reviews_self()
     {
         try {
-            $query = "SELECT shelf.shelf_id, book.book_id , ISBN, title, publisher, genre, author, shelf.feedback FROM book
+            $query = "SELECT shelf.shelf_id, book.book_id , ISBN, title, publisher, genre, author, feedback, is_favorite FROM book
             JOIN shelf ON shelf.book_id = book.book_id
             WHERE shelf.user_id = :user_id";
+
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":user_id", $_SESSION['user_id']);
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+            Common::log_error($e->getMessage(), self::AREA);
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return null;
+        }
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+        function fetch_reviews_favorite()
+    {
+        try {
+            $query = "SELECT shelf.shelf_id, book.book_id , ISBN, title, publisher, genre, author, feedback, is_favorite FROM book
+            JOIN shelf ON shelf.book_id = book.book_id
+            WHERE shelf.user_id = :user_id and shelf.is_favorite = 1";
 
             $stmt = $this->conn->prepare($query);
 

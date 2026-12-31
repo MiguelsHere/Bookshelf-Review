@@ -10,6 +10,17 @@
     <?php require_once 'Views/Common/nav.php' ?>
 
     <main class="content">
+        <div class="show-options">
+            <form action="index.php?action=my-shelf" method="post" class="form-options">
+                <span>Favorito</span>
+                <label>
+                    <input type="checkbox" id="favorite" name="favorite">
+                </label><br><br>
+
+                <button type="submit">Filtrar</button>
+
+            </form>
+        </div><br><br>
         <?php if (empty($shelf)): ?>
             <h2>Ainda não criaste reviews.</h2>
         <?php else: ?>
@@ -30,6 +41,9 @@
                             } else {
                                 echo "Não Gostei";
                             } ?></h5>
+                        <?php if ($book['is_favorite'] == 1): ?>
+                            <h5>Favorito</h5>
+                        <?php endif ?>
                     </div>
                 <?php endforeach ?>
             </div>
