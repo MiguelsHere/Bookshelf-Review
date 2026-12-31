@@ -12,6 +12,7 @@
     <?php require_once 'Views/Common/alert.php' ?>
 
     <main class="content">
+        <h1>Registar Conta</h1><br>
         <form action="index.php?action=register" method="post">
 
             <label for="username">Nome de Utilizador:</label>
@@ -29,7 +30,7 @@
             <label> 
                 <input type="checkbox" id="agreement" name="agreement" required>
                  <span>Li e aceito a <a href="index.php?action=privacy" target="_blank">política de privacidade</a>.</span>
-            </label><br>
+            </label><br><br>
 
             <button type="submit">Registar</button>
     </main>

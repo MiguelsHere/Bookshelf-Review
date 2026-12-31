@@ -21,6 +21,7 @@
                     <div class="book">
                         <h4><a href="index.php?action=see-review&shelf=<?= $review['shelf_id'] ?>"><?= htmlspecialchars($review['review_title']) ?></a></h4>
                         <h5><?= $review['feedback'] ?></h5>
+                        <p>por <a href="index.php?action=profile&user_name=<?= htmlspecialchars($review['user_name']) ?>"><?= htmlspecialchars($review['user_name']) ?></p>
                     </div>
                 <?php endforeach ?>
             <?php endif ?>

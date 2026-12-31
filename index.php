@@ -27,6 +27,9 @@ $id = $_GET['id'] ?? "0";
 $shelf = $_GET['shelf'] ?? "0";
 
 switch ($action) {
+    case "delete-review":
+        $shelfController->delete_review_mod($shelf);
+        break;
     case "see-review":
         $shelfController->see_review($shelf);
         break;

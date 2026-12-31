@@ -13,11 +13,11 @@
         <?php if (empty($shelf)): ?>
             <h2>Ainda não criaste reviews.</h2>
         <?php else: ?>
-            <h2>As tuas reviews</h2>
+            <h2>As tuas reviews</h2><br>
             <div class="show">
                 <?php foreach ($shelf as $book): ?>
                     <div class="book">
-                        <a href="index.php?action=see-review&name=<?= $_SESSION['user_name'] ?>&id<?= $book['book_id'] ?>">
+                        <a href="index.php?action=see-review&shelf=<?= $book['shelf_id'] ?>">
                             <h4><?= htmlspecialchars($book['title']) ?></h4>
                         </a>
                         <h5><?= htmlspecialchars($book['author']) ?></h5>

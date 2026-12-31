@@ -143,14 +143,14 @@ class Shelf
         return true;
     }
 
-    function delete_review_self(int $shelfId): bool
+    function delete_review_self(int $bookId): bool
     {
         try {
-            $query = "DELETE FROM shelf WHERE shelf_id = :shelf_id and user_id = :user_id";
+            $query = "DELETE FROM shelf WHERE book_id = :book_id and user_id = :user_id";
 
             $stmt = $this->conn->prepare($query);
 
-            $stmt->bindParam(":shelf_id", $shelfId);
+            $stmt->bindParam(":book_id", $bookId);
             $stmt->bindParam(":user_id", $_SESSION['user_id']);
 
             $stmt->execute();
@@ -168,6 +168,7 @@ class Shelf
         try {
             $query = "SELECT book.book_id , ISBN, title, publisher, genre, author, SUM(shelf.feedback = 'LIKE') - SUM(shelf.feedback = 'DISLIKE') AS score FROM book
             JOIN shelf ON shelf.book_id = book.book_id
+            GROUP BY book.book_id
             ORDER BY score DESC
             LIMIT 9";
 
@@ -205,16 +206,36 @@ class Shelf
     }
 
     function fetch_review(int $shelfId){
+        try {
+            $query = "SELECT shelf.shelf_id, book.book_id, book.ISBN, book.title, book.publisher, book.genre, book.author,
+            shelf.feedback, shelf.review_title, shelf.review, shelf.is_favorite,
+            user.user_name
+            FROM shelf
+            JOIN book ON book.book_id = shelf.book_id
+            JOIN user ON user.user_id = shelf.user_id
+            WHERE shelf.shelf_id = :shelf_id";
 
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":shelf_id", $shelfId);
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+            Common::log_error($e->getMessage(), self::AREA);
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return null;
+        }
+        return $stmt->fetch(PDO::FETCH_ASSOC);
 
     }
 
     function fetch_reviews_book(int $bookId)
     {
         try {
-            $query = "SELECT shelf_id, review_title, feedback
-            FROM shelf 
-            WHERE book_id = :book_id";
+            $query = "SELECT shelf.shelf_id, shelf.review_title, shelf.feedback, user.user_name
+            FROM shelf
+            JOIN user ON user.user_id = shelf.user_id
+            WHERE shelf.book_id = :book_id";
 
             $stmt = $this->conn->prepare($query);
 
@@ -232,7 +253,7 @@ class Shelf
     function fetch_reviews_self()
     {
         try {
-            $query = "SELECT book.book_id , ISBN, title, publisher, genre, author, shelf.feedback FROM book
+            $query = "SELECT shelf.shelf_id, book.book_id , ISBN, title, publisher, genre, author, shelf.feedback FROM book
             JOIN shelf ON shelf.book_id = book.book_id
             WHERE shelf.user_id = :user_id";
 
