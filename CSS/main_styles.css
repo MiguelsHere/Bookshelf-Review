@@ -7,11 +7,19 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffff;
+  color: #233D4D;
+}
+
+a {
+  color: inherit;
 }
 
 nav {
   width: 100%;
-  background-color: cyan;
+  background-color: #233D4D;
+  color: #ffffff;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -32,7 +40,7 @@ nav a {
 }
 
 nav a:visited {
-  color: black;
+  color: #FCCA46;
 }
 
 footer {
@@ -42,20 +50,21 @@ footer {
   padding-bottom: 4px;
   width: 100%;
   text-align: center;
-  background-color: grey;
+  background-color: #233D4D;
+  color: #ffffff;
   margin-top: auto;
 }
 
 footer a {
-  color: greenyellow;
+  color: #FCCA46;
 }
 
 footer a:visited {
-  color: yellowgreen;
+  color: #A1C181;
 }
 
 .alert {
-  color: red;
+  color: #FE7F2D;
   margin-top: 15px;
   margin-left: 20px;
   margin-right: 20px;
@@ -98,9 +107,10 @@ footer a:visited {
   display: flex;
   flex-direction: column;
   text-align: center;
-  color: blueviolet;
+  color: #233D4D;
   border-style: groove;
   border-width: 3px;
+  border-color: #619B8A;
   border-radius: 4px;
   gap: 6px;
 }
