@@ -118,7 +118,6 @@ $genres = [
         <?php else: ?>
             <h1>Livro não encontrado!</h1>
         <?php endif ?>
-
     </main>
     <?php require_once 'Views/Common/footer.php' ?>
 </body>

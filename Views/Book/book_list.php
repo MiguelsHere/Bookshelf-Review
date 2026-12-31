@@ -17,7 +17,7 @@
             <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
                 <a href="index.php?action=book-insert">Adicionar Livros</a>
             <?php endif ?>
-        </div>
+        </div><br>
 
         <div class="show">
             <?php if (empty($books)): ?>

@@ -64,6 +64,10 @@ class Shelf
                 return false;
             }
 
+            if ($review == '') {
+                $review = null;
+            }
+
             $query = "INSERT INTO shelf(user_id, book_id, feedback, review_title, review, is_favorite) VALUES(:user_id, :book_id, :feedback, :review_title, :review, :is_favorite)";
 
             $stmt = $this->conn->prepare($query);
@@ -85,7 +89,7 @@ class Shelf
         return true;
     }
 
-    function update_review(int $shelfId, string $feedback, string $reviewTitle, string $review, bool $isFavorite): bool
+    function update_review(int $bookId, string $feedback, string $reviewTitle, string $review, bool $isFavorite): bool
     {
         try {
 
@@ -159,14 +163,19 @@ class Shelf
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    function fetch_reviews_book(int $bookId)
+    function fetch_review_book(int $bookId)
     {
         try {
-            $query = "SELECT * FROM shelf WHERE book_id = :book_id";
+            $query = "SELECT book.book_id, book.ISBN, book.title, book.publisher, book.genre, book.author,
+            shelf.feedback, shelf.review_title, shelf.review, shelf.is_favorite 
+            FROM book 
+            LEFT JOIN shelf ON shelf.book_id = book.book_id AND shelf.user_id = :user_id
+            WHERE book.book_id = :book_id";
 
             $stmt = $this->conn->prepare($query);
 
             $stmt->bindParam(":book_id", $bookId);
+            $stmt->bindParam(":user_id", $_SESSION['user_id']);
 
             $stmt->execute();
         } catch (PDOException $e) {
@@ -177,15 +186,16 @@ class Shelf
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Muda isto com o join
-    function fetch_reviews_self(int $userid)
+    function fetch_reviews_self()
     {
         try {
-            $query = "SELECT * FROM shelf WHERE user_id = :user_id";
+            $query = "SELECT book.book_id , ISBN, title, publisher, genre, author, shelf.feedback FROM book
+            JOIN shelf ON shelf.book_id = book.book_id
+            WHERE shelf.user_id = :user_id";
 
             $stmt = $this->conn->prepare($query);
 
-            $stmt->bindParam(":user_id", $userid);
+            $stmt->bindParam(":user_id", $_SESSION['user_id']);
 
             $stmt->execute();
         } catch (PDOException $e) {

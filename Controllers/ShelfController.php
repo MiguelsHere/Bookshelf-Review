@@ -20,7 +20,7 @@ class ShelfController
             exit;
         }
 
-        $shelf = $this->shelf->fetch_reviews_self($_SESSION['user_id']);
+        $shelf = $this->shelf->fetch_reviews_self();
 
         include 'Views/Shelf/shelf.php';
     }
@@ -29,6 +29,19 @@ class ShelfController
     {
         if (!CommonController::is_logged_in()) {
             header("Location: index.php?action=login");
+            exit;
+        }
+
+        $shelf = $this->shelf->fetch_review_book($id);
+
+        if ($_POST) {
+            if ($_POST['delete']) {
+
+                header("Location: index.php?action=book-list");
+                exit;
+            }
+            $this->shelf->create_review($id, $_POST['feedback'], trim($_POST['review_title']), trim($_POST['eview']), $_POST['favorite']);
+            header("Location: index.php?action=review-book&id=" . $id);
             exit;
         }
 
