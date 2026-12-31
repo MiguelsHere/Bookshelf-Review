@@ -124,6 +124,27 @@ class Book
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    function fetch_books_filter(string $filter)
+    {
+        try {
+
+            $query = "SELECT book_id ,ISBN, title, publisher, genre, author FROM book
+            WHERE title LIKE :filter_title";
+
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindValue(":filter_title", "%" . $filter . "%");
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+            Common::log_error($e->getMessage(), self::AREA);
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return null;
+        }
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     function fetch_book(int $id)
     {
         try {

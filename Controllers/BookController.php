@@ -16,6 +16,11 @@ class BookController
     {
         $books = $this->book->fetch_books();
 
+        if ($_POST['filter']) {
+
+            $books = $this->book->fetch_books_filter($_POST['filter']);
+        }
+
         include 'Views/Book/book_list.php';
     }
 
@@ -43,7 +48,7 @@ class BookController
                 header("Location: index.php?action=book&id=" . $id);
                 exit;
             }
-        } 
+        }
 
         include 'Views/Book/book.php';
     }

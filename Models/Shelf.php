@@ -205,7 +205,8 @@ class Shelf
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    function fetch_review(int $shelfId){
+    function fetch_review(int $shelfId)
+    {
         try {
             $query = "SELECT shelf.shelf_id, book.book_id, book.ISBN, book.title, book.publisher, book.genre, book.author,
             shelf.feedback, shelf.review_title, shelf.review, shelf.is_favorite,
@@ -226,7 +227,6 @@ class Shelf
             return null;
         }
         return $stmt->fetch(PDO::FETCH_ASSOC);
-
     }
 
     function fetch_reviews_book(int $bookId)
@@ -240,6 +240,29 @@ class Shelf
             $stmt = $this->conn->prepare($query);
 
             $stmt->bindParam(":book_id", $bookId);
+
+            $stmt->execute();
+        } catch (PDOException $e) {
+            Common::log_error($e->getMessage(), self::AREA);
+            $_SESSION['alert'] = "Erro. Tente novamente.";
+            return null;
+        }
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    function fetch_reviews_filter(int $bookId, string $feedback)
+    {
+        try {
+            $query = "SELECT shelf.shelf_id, shelf.review_title, shelf.feedback, user.user_name
+            FROM shelf
+            JOIN user ON user.user_id = shelf.user_id
+            WHERE shelf.book_id = :book_id AND shelf.feedback = :feedback";
+
+            $stmt = $this->conn->prepare($query);
+
+            $stmt->bindParam(":book_id", $bookId);
+
+            $stmt->bindParam(":feedback", $feedback);
 
             $stmt->execute();
         } catch (PDOException $e) {

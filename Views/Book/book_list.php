@@ -14,14 +14,19 @@
     <main class="content">
 
         <div class="show-options">
-            <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
-                <a href="index.php?action=book-insert">Adicionar Livros</a>
-            <?php endif ?>
-        </div>
+            <form action="index.php?action=book-list" method="post" class="form-options">
+                <label for="filter">Titulo:</label>
+                <input type="text" name="filter" id="filter" maxlength="100">
+                <button type="submit">Filtrar</button>
+                <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
+                    <a href="index.php?action=book-insert">Adicionar Livros</a>
+                <?php endif ?>
+            </form>
+        </div><br>
 
         <div class="show">
             <?php if (empty($books)): ?>
-                <h2>Ainda não há livros.</h2>
+                <h2>Livros não encontrados.</h2>
             <?php else: ?>
                 <?php foreach ($books as $book): ?>
                     <div class="book">

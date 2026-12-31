@@ -33,7 +33,7 @@
                 </label>
 
                 <label>
-                    <input type="radio" name="feedback" value="NEITHER" required<?php if ($shelf['feedback'] == "NEITHER") {echo "checked";} ?>> Mais ou Menos
+                    <input type="radio" name="feedback" value="NEITHER" required<?php if ($shelf['feedback'] == "NEITHER") {echo "checked";} ?>> Neutro
                 </label>
 
                 <label>

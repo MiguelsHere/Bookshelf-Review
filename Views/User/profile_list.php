@@ -14,7 +14,7 @@
     <main class="content">
         <div class="show-options">
             <form action="index.php?action=profile-list" method="post" class="form-options">
-                <label for="filter">Procurar:</label>
+                <label for="filter">Nome:</label>
                 <input type="text" name="filter" id="filter" maxlength="50">
                 <button type="submit">Filtar</button>
             </form>

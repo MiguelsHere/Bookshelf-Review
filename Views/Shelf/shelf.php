@@ -26,7 +26,7 @@
                         <h5><?php if ($book['feedback'] == "LIKE") {
                                 echo "Gostei";
                             } elseif ($book['feedback'] == "NEITHER") {
-                                echo "Mais ou Menos";
+                                echo "Neutro";
                             } else {
                                 echo "Não Gostei";
                             } ?></h5>

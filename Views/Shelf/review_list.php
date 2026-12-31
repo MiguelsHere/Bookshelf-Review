@@ -13,8 +13,24 @@
 
     <main class="content">
         <div class="show-options">
-            <a href="index.php?action=review-book&id=<?= $id ?>">Criar/Editar Review</a><br><br>
-        </div>
+            <form action="index.php?action=review-list&id=<?= $id ?>" method="post" class="form-options">
+                <label>
+                    <input type="radio" name="feedback" value="LIKE" > Gostei
+                </label>
+
+                <label>
+                    <input type="radio" name="feedback" value="NEITHER" required> Neutro
+                </label>
+
+                <label>
+                    <input type="radio" name="feedback" value="DISLIKE"> Não Gostei
+                </label><br><br>
+                <button type="submit">Filtrar</button>
+
+                <a href="index.php?action=review-book&id=<?= $id ?>">Criar/Editar Review</a>
+
+            </form>
+        </div><br><br>
 
 
         <div class="show">

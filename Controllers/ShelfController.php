@@ -58,7 +58,12 @@ class ShelfController
     {
 
         $shelf = $this->shelf->fetch_reviews_book($id);
+        
+        if ($_POST['feedback']) {
 
+            $shelf = $this->shelf->fetch_reviews_filter($id, $_POST['feedback']);
+
+        }
 
         include 'Views/Shelf/review_list.php';
     }
