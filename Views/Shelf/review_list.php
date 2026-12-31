@@ -43,7 +43,7 @@
                         <h5><?php if ($review['feedback'] == "LIKE") {
                                 echo "Gostei";
                             } elseif ($review['feedback'] == "NEITHER") {
-                                echo "Mais ou Menos";
+                                echo "Neutro";
                             } else {
                                 echo "Não Gostei";
                             } ?></h5>

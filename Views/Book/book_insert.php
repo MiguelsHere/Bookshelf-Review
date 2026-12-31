@@ -90,7 +90,7 @@ $genres = [
             <input type="text" maxlength="100" minlength="1" id="publisher" name="publisher" required> <br><br>
 
             <label for="ISBN">ISBN:</label>
-            <input type="text" id="ISBN" name="ISBN" minlength="13" maxlength="13" required> <br><br>
+            <input type="text" id="ISBN" name="ISBN" minlength="13" maxlength="13" required pattern="[0-9]+"> <br><br>
 
             <label for="description">Descrição:</label><br>
             <textarea rows="8" id="description" name="description" minlength="1" maxlength="10000"><?= $book['book_description'] ?> </textarea><br><br>
