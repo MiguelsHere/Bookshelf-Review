@@ -25,6 +25,10 @@ nav {
   align-items: center;
 }
 
+ul {
+  list-style: none;
+}
+
 nav div {
   display: flex;
   justify-content: space-between;

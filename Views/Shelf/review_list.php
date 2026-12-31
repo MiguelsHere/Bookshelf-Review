@@ -19,8 +19,7 @@
             <?php else: ?>
                 <?php foreach ($shelf as $review): ?>
                     <div class="book">
-                        <a href="index.php?action=see-review&shelf=<?= $review['shelf_id'] ?>"><?= htmlspecialchars($review['title']) ?></a>
-                        <h4><?= htmlspecialchars($review['review_title']) ?></h4>
+                        <h4><a href="index.php?action=see-review&shelf=<?= $review['shelf_id'] ?>"><?= htmlspecialchars($review['review_title']) ?></a></h4>
                         <h5><?= $review['feedback'] ?></h5>
                     </div>
                 <?php endforeach ?>

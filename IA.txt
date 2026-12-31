@@ -17,23 +17,19 @@ SQL
   'Business', 'Education', 'Reference', 'Epic', 'Tragedy')
     Criar "books" inicias
 
-        INSERT INTO `book` (`ISBN`, `title`, `publisher`, `genre`, `author`, `book_description`) VALUES
-('9780316769488', 'The Silent Orchard',        'Northwind Press',      'Horror,Thriller',                    'Marina Cole',      'A family inherits a decaying orchard where the trees remember every death that happened beneath them.'),
-('9780441013593', 'Steel Horizon',              'Orbit Books',          'Action,Science Fiction',             'D. R. Vance',      'A disgraced pilot must defend a mining colony from a corporate armada using a stolen prototype ship.'),
-('9780553380163', 'The Cartographer''s Debt',   'Pen & Compass',        'Adventure,Historical Fiction',       'Inês Duarte',      'Two rival mapmakers race across 16th-century Asia to chart a route no one has survived.'),
-('9781590302255', 'Ember & Ash',                'Silverleaf House',     'Fantasy,Epic',                       'Tobias Wren',      'The last fire-mage of a fallen kingdom bargains with the god who burned it.'),
-('9780062316097', 'The Hollow Notebook',        'Kestrel & Co.',        'Mystery,Crime',                      'A. J. Ferreira',   'A detective reconstructs a murder from the margin notes of a notebook its victim never owned.'),
-('9780143127741', 'Letters to a Quiet Sea',     'Blue Harbor Press',    'Romance,Drama',                      'Cecília Marques',  'Two strangers exchange letters through a lighthouse mailbox for seven years without meeting.'),
-('9780679783268', 'The Last Human Garden',      'Verdant Books',        'Dystopian,Science Fiction',          'Kai Nomura',       'In a world where plants are illegal, a botanist hides a greenhouse beneath a city of concrete.'),
-('9780316055437', 'Small Gods of the Kitchen',  'Hearth & Table',       'Magical Realism,Family',             'Rosa Beltrán',     'Three generations of women run a restaurant where every dish grants a wish — with a price.'),
-('9780307887894', 'The Gravity Between Us',     'Stellar Editions',     'Space Opera,Adventure',              'Ilya Petrov',      'A salvage crew finds a derelict ship orbiting a star that should not exist.'),
-('9780547928227', 'Hollow Creek',               'Blackpine Books',      'Horror,Mystery,Paranormal',          'Nora Kessler',     'Every autumn, one child in Hollow Creek disappears — and the town insists it never happened.'),
-('9781501139154', 'The Quiet Discipline',       'Foundry Press',        'Self-Help,Psychology',               'Adrian Mensah',    'A practical framework for building habits that survive bad weeks, not just good ones.'),
-('9780399588174', 'Code of the Wandering Monk', 'Iron Lotus Publishing','Philosophy,Non-Fiction',             'Hana Oduya',       'A former engineer traces the stoic and monastic roots of modern resilience training.'),
-('9781984822185', 'The Cartel of Small Cities', 'Meridian Works',       'Political,Thriller,Espionage',       'Luis Arriaga',     'A mid-level bureaucrat stumbles onto a scheme that quietly reshapes entire municipal economies.'),
-('9780316769174', 'Paper Lanterns',             'Willow & Ink',         'Coming of Age,Young Adult',          'Mira Tanaka',      'A shy student and a rebellious classmate spend one summer restoring a forgotten festival.'),
-('9780064400558', 'The Boy Who Bottled Thunder', 'Little Compass',      'Children,Fairy Tale',                'Ewan MacLeod',     'A young boy captures a storm in a jar and must return it before the valley dries up.');
-
+ INSERT INTO `book` (`ISBN`, `title`, `publisher`, `genre`, `author`, `book_description`) VALUES
+('9780000000001', 'O Último Farol', 'Editora Aurora', 'Fantasia,Aventura', 'Mariana Costa', 'Uma jovem descobre um farol mágico que guarda a entrada para um reino esquecido.'),
+('9780000000002', 'Sombras de Lisboa', 'Livros do Tejo', 'Mistério,Thriller', 'João Pereira', 'Um inspetor investiga desaparecimentos misteriosos nos becos históricos de Lisboa.'),
+('9780000000003', 'A Órbita de Casimiro', 'Cosmos Editora', 'Ficção Científica,Ópera Espacial', 'Inês Rocha', 'Uma tripulação parte numa missão interestelar para salvar uma colónia em colapso.'),
+('9780000000004', 'Cartas do Douro', 'Editorial Norte', 'Romântico,Drama', 'Ana Ribeiro', 'Duas pessoas separadas pelo tempo encontram-se através de cartas esquecidas numa casa antiga.'),
+('9780000000005', 'O Guardião do Reino Perdido', 'Editora Lunar', 'Jovem Adulto,Fantasia', 'Pedro Almeida', 'Um adolescente descobre que é o herdeiro de um reino ameaçado por forças antigas.'),
+('9780000000006', 'Código Néon', 'Pixels & Letras', 'Cyberpunk,Tecnologia', 'Tiago Mendes', 'Numa metrópole futurista, uma hacker tenta expor uma conspiração corporativa.'),
+('9780000000007', 'Histórias da Avó', 'Editora Infantil Brincar', 'Infantil,Conto de Fadas', 'Sofia Lopes', 'Uma coleção de contos curtos para crianças, cheia de animais falantes e lições simples.'),
+('9780000000008', 'O Estandarte de Roma', 'Clio Editora', 'Ficção Histórica,Guerra', 'Carlos Nunes', 'Um oficial romano vive os dilemas de uma guerra que pode mudar o destino do império.'),
+('9780000000009', 'Manual de Vida Simples', 'Editora Equilíbrio', 'Não Ficção,Autoajuda', 'Rita Fernandes', 'Um guia prático para reduzir o stress, organizar prioridades e viver com mais intenção.'),
+('9780000000010', 'O Jardim Mágico', 'Editora Encanto', 'Realismo Mágico,Fantasia', 'Luís Carvalho', 'Num jardim que muda com as emoções dos visitantes, uma família redescobre o seu passado.'),
+('9780000000011', 'As Crónicas de Viana', 'Estúdio Traço', 'Novela Gráfica,Aventura', 'Miguel Santos', 'Uma novela gráfica sobre uma expedição juvenil por terras cheias de lendas.'),
+('9780000000012', 'O Silêncio dos Pinhais', 'Editora Névoa', 'Policial,Mistério', 'Beatriz Oliveira', 'Uma detetive regressa à sua aldeia natal para investigar um caso antigo nunca resolvido.');
 Privacy Policy page
 
 Privacy Policy
