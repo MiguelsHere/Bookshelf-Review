@@ -63,6 +63,10 @@ footer a:visited {
   color: #A1C181;
 }
 
+textarea {
+  width: 50%;
+}
+
 .alert {
   color: #FE7F2D;
   margin-top: 15px;

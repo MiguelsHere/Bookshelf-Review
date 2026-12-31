@@ -21,7 +21,7 @@
                     <input type="text" autocomplete="username" placeholder="ex. IloveFantasia" minlength="3" maxlength="50" id="username" name="username" value="<?= htmlspecialchars($info['user_name']) ?>" required pattern="\S+"><br><br>
 
                     <label for="user_description">Descrição:</label><br>
-                    <textarea id="user_description" name="user_description"><?= htmlspecialchars($info['user_description']) ?></textarea><br><br>
+                    <textarea rows="7" id="user_description" name="user_description" maxlength="10000"><?= htmlspecialchars($info['user_description']) ?></textarea><br><br>
 
                     <label for="birth">Data de nascimento:</label>
                     <input type="date" autocomplete="bday" id="birth" name="birth" value="<?= $info['birth_date'] ?>"><br><br>
