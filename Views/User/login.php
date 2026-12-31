@@ -16,7 +16,7 @@
         <form action="index.php?action=login" method="post">
 
             <label for="email">Email:</label>
-            <input type="email" autocomplete="email" placeholder="ex. exemplo@gmail.com" id="email" name="email" required pattern="\S+"><br>
+            <input type="email" autocomplete="email" placeholder="ex. exemplo@gmail.com" id="email" name="email" required pattern="\S+"><br><br>
 
             <label for="password">Palavra-passe:</label>
             <input type="password" autocomplete="current-password" minlength="8" id=password name=password required><br><br>

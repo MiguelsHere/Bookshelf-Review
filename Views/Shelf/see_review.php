@@ -24,7 +24,7 @@
 
             <p>por <a href="index.php?action=profile&user_name=<?= htmlspecialchars($shelf['user_name']) ?>"><?= htmlspecialchars($shelf['user_name']) ?></p><br>
             <?php if ($shelf['user_name'] == $_SESSION['user_name']): ?>
-                <a href="index.php?action=review-book&id=<?= $shelf['book_id'] ?>">Edit</a>
+                <a href="index.php?action=review-book&id=<?= $shelf['book_id'] ?>">Edit</a><br><br>
             <?php endif ?>
             <?php if (isset($_SESSION['is_mod']) && $_SESSION['is_mod']): ?>
                 <form action="index.php?action=delete-review&shelf=<?= $shelf['shelf_id'] ?>" method="post">

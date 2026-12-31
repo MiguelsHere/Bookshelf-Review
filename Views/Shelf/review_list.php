@@ -12,7 +12,11 @@
     <?php require_once 'Views/Common/alert.php' ?>
 
     <main class="content">
-        <a href="index.php?action=review-book&id=<?= $id ?>">Criar/Editar Review</a><br><br>
+        <div class="show-options">
+            <a href="index.php?action=review-book&id=<?= $id ?>">Criar/Editar Review</a><br><br>
+        </div><br>
+
+
         <div class="show">
             <?php if (empty($shelf)): ?>
                 <h2>Ainda não há reviews deste livro.</h2>
@@ -20,7 +24,13 @@
                 <?php foreach ($shelf as $review): ?>
                     <div class="book">
                         <h4><a href="index.php?action=see-review&shelf=<?= $review['shelf_id'] ?>"><?= htmlspecialchars($review['review_title']) ?></a></h4>
-                        <h5><?= $review['feedback'] ?></h5>
+                        <h5><?php if ($review['feedback'] == "LIKE") {
+                                echo "Gostei";
+                            } elseif ($review['feedback'] == "NEITHER") {
+                                echo "Mais ou Menos";
+                            } else {
+                                echo "Não Gostei";
+                            } ?></h5>
                         <p>por <a href="index.php?action=profile&user_name=<?= htmlspecialchars($review['user_name']) ?>"><?= htmlspecialchars($review['user_name']) ?></p>
                     </div>
                 <?php endforeach ?>
